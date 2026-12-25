@@ -1,0 +1,560 @@
+/**
+ * مستثمري – البيانات الموثقة الأساسية (لقطة رسمية ومالية بتاريخ 24 ديسمبر 2026)
+ * قاعدة صارمة: لا تُختلق أي أرقام. كل مؤشر يحمل مصدره وتاريخه وتصنيفه:
+ * - 'official': بيانات رسمية (البنك المركزي المصري، الجهاز المركزي للإحصاء، صندوق النقد، الفيدرالي الأمريكي، البورصة المصرية)
+ * - 'market': بيانات منشورة من مصادر مالية موثوقة (Trading Economics, Amwal Al Ghad, Investing.com, Mubasher, Stock Analysis)
+ * - 'estimate': تحليلات أو تقديرات
+ * - الحقول غير المتوفرة تُترك null ليُعرض: «لا توجد بيانات حديثة موثوقة متاحة حالياً»
+ */
+
+export const SNAPSHOT_DATE = '2026-12-24';
+
+export const DEFAULT_SETTINGS = {
+  id: 'user_settings',
+  taxRatePercent: 20,         // الضريبة القياسية المعتادة على عائد أذون الخزانة (قابلة للتعديل)
+  bankFeePercent: 0.0,        // عمولة حفظ/إدارة إضافية اختيارية
+  aiProvider: 'none',         // 'none' | 'gemini' | 'openai'
+  aiApiKey: '',
+  aiModel: 'gemini-2.5-flash',
+  telegramEnabled: false,
+  telegramBotToken: '',
+  telegramChatId: '',
+  browserAlertsEnabled: false,
+  minAlertImportance: 'مهم',  // 'عاجل' | 'مهم' | 'للمتابعة'
+  alertCategories: {
+    cbe: true,
+    tbills: true,
+    foreign: true,
+    inflation: true,
+    imf: true,
+    reserves: true,
+    fed: true,
+    egx: true
+  },
+  showDemoPortfolioHint: true
+};
+
+export const INITIAL_INDICATORS = [
+  {
+    id: 'usd_egp',
+    name: 'سعر الدولار مقابل الجنيه',
+    buy: 53.8443,
+    sell: 53.9831,
+    mid: 53.9137,
+    avgMarketBuy: 53.8283,
+    spotRef: 53.80,
+    dailyChangePct: -0.19,
+    weeklyChangePct: -0.55,
+    monthlyChangePct: null, // لا تتوفر نسبة شهرية موثقة مطابقة بنفس المنهجية
+    yoyChangePct: 13.53,
+    yearOpen: 47.6457,
+    yearHigh: 56.2645,
+    yearHighDate: '2026-10-26',
+    yearLow: 46.6349,
+    yearLowDate: '2026-02-15',
+    weekRange: { low: 53.75, high: 54.33 },
+    history: [
+      { label: 'يناير 26', value: 47.65 },
+      { label: 'فبراير 26', value: 46.63 },
+      { label: 'متوسط 26', value: 51.39 },
+      { label: '26 أكتوبر', value: 56.26 },
+      { label: '20 ديسمبر', value: 54.33 },
+      { label: '22 ديسمبر', value: 53.84 },
+      { label: '24 ديسمبر', value: 53.91 }
+    ],
+    source: 'البنك المركزي المصري (السعر الرسمي)',
+    sourceUrl: 'https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates',
+    dataType: 'official',
+    updatedAt: '2026-12-24'
+  },
+  {
+    id: 'cbe_rates',
+    name: 'أسعار الفائدة الأساسية للبنك المركزي',
+    depositRate: 20.0,
+    lendingRate: 21.0,
+    mainOpRate: 20.5,
+    discountRate: 20.5,
+    lastAction: 'تثبيت',
+    lastChangeBps: 0,
+    prevAction: 'رفع 100 نقطة أساس (أكتوبر 2026)',
+    lastMeetingDate: '2026-12-17',
+    nextMeetingDate: null, // جدول اجتماعات 2027 لم يُجلب رسمياً هنا
+    history: [
+      { label: 'مايو 26', value: 19.0 },
+      { label: 'سبتمبر 26', value: 19.0 },
+      { label: 'أكتوبر 26', value: 20.0 },
+      { label: 'ديسمبر 26', value: 20.0 }
+    ],
+    source: 'البنك المركزي المصري – لجنة السياسة النقدية',
+    sourceUrl: 'https://sis.gov.eg/en/media-center/news/cbe-keeps-key-interest-rates-unchanged-at-final-2026-meeting/',
+    dataType: 'official',
+    updatedAt: '2026-12-17'
+  },
+  {
+    id: 'inflation',
+    name: 'التضخم السنوي لأسعار المستهلكين (الحضر)',
+    urbanAnnual: 14.3,
+    prevUrbanAnnual: 12.7,
+    septemberUrbanAnnual: 13.9,
+    targetText: '7% (±2%) في الربع الرابع 2027',
+    periodLabel: 'نوفمبر 2026',
+    history: [
+      { label: 'سبتمبر 26', value: 13.9 },
+      { label: 'أكتوبر 26', value: 12.7 },
+      { label: 'نوفمبر 26', value: 14.3 }
+    ],
+    source: 'الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)',
+    sourceUrl: 'https://www.cbe.org.eg/en/economic-research/statistics/inflation-rates',
+    dataType: 'official',
+    updatedAt: '2026-12-10'
+  },
+  {
+    id: 'tbills',
+    name: 'عوائد أذون الخزانة بالجنيه المصري',
+    secondaryMarketDate: '2026-12-22',
+    yields: {
+      d91: 24.962,
+      d182: 24.952,
+      d273: 26.029,
+      d364: 26.160
+    },
+    lastAuction: {
+      date: '2026-12-13',
+      acceptedTotalB: 145.57,
+      d91Yield: 25.123,
+      d273Yield: 26.285
+    },
+    latestAuctionBids: {
+      date: '2026-12-24',
+      submittedB: 289.19,
+      offered182B: 50,
+      offered364B: 80,
+      maturity182: '2027-06-29',
+      maturity364: '2027-12-28',
+      note: 'نُشر حجم العطاءات المقدمة في مزاد 24 ديسمبر 2026، بينما لم تتوفر نتيجة متوسط العائد المقبول النهائية ضمن المصدر المتاح.'
+    },
+    historyYield364: [
+      { label: '91 يوماً', value: 24.962 },
+      { label: '182 يوماً', value: 24.952 },
+      { label: '273 يوماً', value: 26.029 },
+      { label: '364 يوماً', value: 26.160 }
+    ],
+    source: 'البنك المركزي المصري – السوق الثانوي والمزادات',
+    sourceUrl: 'https://www.cbe.org.eg/en/economic-research/statistics/egp-t-bills-secondary-market',
+    dataType: 'official',
+    updatedAt: '2026-12-24'
+  },
+  {
+    id: 'reserves',
+    name: 'صافي الاحتياطيات الدولية',
+    valueUsdB: 57.57,
+    valueUsdM: 57569.7,
+    prevUsdB: 57.50,
+    dec2025UsdB: 51.45,
+    periodLabel: 'نهاية نوفمبر 2026',
+    history: [
+      { label: 'ديسمبر 25', value: 51.45 },
+      { label: 'يناير 26', value: 52.60 },
+      { label: 'أبريل 26', value: 53.01 },
+      { label: 'سبتمبر 26', value: 57.35 },
+      { label: 'أكتوبر 26', value: 57.50 },
+      { label: 'نوفمبر 26', value: 57.57 }
+    ],
+    source: 'البنك المركزي المصري',
+    sourceUrl: 'https://www.cbe.org.eg/en/news-publications/news',
+    dataType: 'official',
+    updatedAt: '2026-12-08'
+  },
+  {
+    id: 'macro_external',
+    name: 'المؤشرات الخارجية والعالمية',
+    gdpGrowthFY2526: 5.1,
+    gdpGrowthQ1FY2627: 4.9,
+    currentAccountDeficitPctGDP: 5.1,
+    externalDebtUsdB: 164.8,
+    externalDebtPctGDP: 38.9,
+    externalDebtPrevPctGDP: 44.2,
+    externalDebtDate: '2026-03-31',
+    remittances8m2026B: 33.9,
+    remittancesFY2526B: 47.3,
+    suezCanalOct2026M: 723.9,
+    suezCanalFY2526B: 4.6,
+    suezCanalGrowthPct: 23,
+    tourism8m2026B: 12.0,
+    tourismArrivals8m2026M: 12.7,
+    imfReview: 'اكتمال المراجعة الثامنة والأخيرة (EFF) والثالثة (RSF) وإتاحة 2.3 مليار دولار',
+    imfDate: '2026-12-11',
+    fedRateRange: '4.00% – 4.25%',
+    fedRateMid: 4.125,
+    fedLastAction: 'رفع 25 نقطة أساس (9 ديسمبر 2026)',
+    dxyValue: 106.05,
+    dxyChangePct: -0.29,
+    dxyPrevMonth: 103.81,
+    dxyDate: '2026-12-24',
+    source: 'صندوق النقد الدولي / الاحتياطي الفيدرالي / البنك المركزي / CEIC / Trading Economics',
+    sourceUrl: 'https://www.imf.org/en/news/articles/2026/12/11/pr26406-egypt-imf-completes-the-eighth-review-and-the-eff-and-the-third-review-under-the-rsf',
+    dataType: 'official',
+    updatedAt: '2026-12-24'
+  },
+  {
+    id: 'foreign_debt_flows',
+    name: 'استثمارات الأجانب في أدوات الدين الحكومي',
+    latestTBillsHoldingEgpT: null, // غير متاح رسمياً كرقم شهري حديث موثوق ضمن المصادر المجلبة
+    latestBondsHoldingEgpT: null,
+    netFlowUsdB: null,
+    historicalRefNote: 'آخر رقم مرجعي تاريخي متاح في الأرشيف يعود إلى أكتوبر 2024 (1.870 تريليون جنيه في أذون الخزانة)، ولا توجد بيانات شهرية رسمية أحدث متاحة حالياً للعرض التلقائي.',
+    mprContextNote: 'أشار تقريرا السياسة النقدية للبنك المركزي (الربع الأول والثاني 2026) إلى تراجع نسبي في حيازات الأجانب من أذون الخزانة قصيرة الأجل، مقابل تماسك أفضل نسبياً في السندات الحكومية الأطول أجلاً.',
+    usdTBillsNote: 'مزاد أذون خزانة دولارية لأجل 364 يوماً في 30 نوفمبر 2026 (قيمة مطروحة 900 مليون دولار وعطاءات مقدمة 1.096 مليار دولار)، وهو غالباً يتضمن تدوير استحقاقات قائمة وليس بالضرورة تدفقاً دولارياً جديداً بالكامل.',
+    source: 'البنك المركزي المصري (تقارير السياسة النقدية ومزادات الدولار)',
+    sourceUrl: 'https://www.cbe.org.eg/en/auctions/usd-t-bills',
+    dataType: 'official',
+    updatedAt: '2026-11-30'
+  },
+  {
+    id: 'egx_market',
+    name: 'مؤشرات البورصة المصرية',
+    egx30: { value: 50760.76, changePct: -0.09, ytdPct: 20.99, ytdDate: '2026-12-22' },
+    egx70: { value: 16673.32, changePct: 0.71 },
+    egx100: { value: 22305.17, changePct: 0.70 },
+    marketCapB: 4033.24,
+    turnoverEgpB: null,
+    investorFlows: null, // صافي تعاملات المصريين والعرب والأجانب لجلسة 24 ديسمبر غير متاح ضمن المصدر المجلب
+    topSectors: null,
+    egx70History: [
+      { label: '21 ديسمبر', value: 16302.42 },
+      { label: '22 ديسمبر', value: 16502.96 },
+      { label: '23 ديسمبر', value: 16555.21 },
+      { label: '24 ديسمبر', value: 16673.32 }
+    ],
+    egx100History: [
+      { label: '20 ديسمبر', value: 21924.38 },
+      { label: '22 ديسمبر', value: 22094.79 },
+      { label: '23 ديسمبر', value: 22149.72 },
+      { label: '24 ديسمبر', value: 22305.17 }
+    ],
+    source: 'البورصة المصرية / أموال الغد / Investing.com',
+    sourceUrl: 'https://en.amwalalghad.com/egx-closes-mostly-green-on-24-december/',
+    dataType: 'market',
+    updatedAt: '2026-12-24'
+  }
+];
+
+export const INITIAL_EVENTS = [
+  {
+    id: 'ev_cbe_hold_dec26',
+    title: 'البنك المركزي يثبّت الفائدة عند 20% للإيداع و21% للإقراض',
+    date: '2026-12-17',
+    category: 'cbe',
+    source: 'البنك المركزي المصري',
+    sourceUrl: 'https://sis.gov.eg/en/media-center/news/cbe-keeps-key-interest-rates-unchanged-at-final-2026-meeting/',
+    dataType: 'official',
+    whatHappened: 'قررت لجنة السياسة النقدية الإبقاء على أسعار الفائدة الأساسية دون تغيير في آخر اجتماعات 2026، وذلك بعد رفع مفاجئ بمقدار 100 نقطة أساس في أكتوبر الماضي.',
+    whyItMatters: 'بقاء الفائدة مرتفعة يبقي عوائد الجنيه والأذون جذابة مقارنة بالتضخم الحالي (14.3%)، لكنه أيضاً يرفع تكلفة الاقتراض على الشركات في البورصة.',
+    egpImpact: 'محايد إلى إيجابي',
+    usdDirection: 'استقرار نسبي',
+    impactStrength: 'قوي',
+    probability: 'مرتفعة (مشروطة بالتدفقات)',
+    timeframe: 'أسابيع',
+    whatCouldChangeIt: 'عودة التضخم للتسارع فوق المتوقع، أو زيادة خروج استثمارات الأجانب بعد رفع الفائدة الأمريكية، أو صدمة في أسعار الطاقة.',
+    takeaway: 'تثبيت الفائدة وحده لا يكفي لقرار بيع الدولار فوراً؛ بل يجب مراقبة سلوك عوائد الأذون والتضخم وتدفقات العملة الأجنبية خلال الأسابيع القادمة.'
+  },
+  {
+    id: 'ev_imf_final_dec26',
+    title: 'صندوق النقد ينهي المراجعة الأخيرة لمصر ويتيح 2.3 مليار دولار',
+    date: '2026-12-11',
+    category: 'imf',
+    source: 'صندوق النقد الدولي (IMF)',
+    sourceUrl: 'https://www.imf.org/en/news/articles/2026/12/11/pr26406-egypt-imf-completes-the-eighth-review-and-the-eff-and-the-third-review-under-the-rsf',
+    dataType: 'official',
+    whatHappened: 'أتم المجلس التنفيذي لصندوق النقد المراجعة الثامنة والأخيرة ضمن برنامج التمويل الممتد (EFF) والمراجعة الثالثة ضمن تسهيل الصلابة والاستدامة (RSF)، مما أتاح صرف 2.3 مليار دولار.',
+    whyItMatters: 'دعم مباشر لثقة المستثمرين الدوليين وتخفيف ضغوط السيولة الدولارية قصيرة الأجل، مع استمرار مراقبة السوق لكيفية إدارة المرحلة التالية بعد انتهاء البرنامج.',
+    egpImpact: 'إيجابي',
+    usdDirection: 'دعم لاستقرار الجنيه',
+    impactStrength: 'قوي',
+    probability: 'متوسطة إلى مرتفعة',
+    timeframe: 'أيام إلى أسابيع',
+    whatCouldChangeIt: 'توسع عجز الحساب الجاري (5.1% من الناتج المحلي) أو غياب خطة إصلاح واضحة لما بعد انتهاء البرنامج.',
+    takeaway: 'خبر داعم للاحتياطي النقدي ولثقة السوق، لكنه يعوض جزءاً من الضغوط الخارجية ولا يلغي مخاطر تقلب سعر الصرف.'
+  },
+  {
+    id: 'ev_fed_hike_dec26',
+    title: 'الفيدرالي الأمريكي يرفع الفائدة إلى نطاق 4.00% – 4.25%',
+    date: '2026-12-09',
+    category: 'fed',
+    source: 'مجلس الاحتياطي الفيدرالي الأمريكي',
+    sourceUrl: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm',
+    dataType: 'official',
+    whatHappened: 'رفع الفيدرالي الأمريكي أسعار الفائدة بمقدار 25 نقطة أساس للمرة الثانية خلال 2026، وسط بقاء مؤشر الدولار العالمي (DXY) مرتفعاً قرب مستوى 106.',
+    whyItMatters: 'ارتفاع الفائدة الأمريكية يزيد جاذبية الدولار عالمياً ويقلص الفارق لصالح عملات الأسواق الناشئة مثل الجنيه المصري، مما قد يضغط على الأموال الساخنة.',
+    egpImpact: 'سلبي',
+    usdDirection: 'ضغط صعودي على الدولار',
+    impactStrength: 'متوسط إلى قوي',
+    probability: 'مرتفعة',
+    timeframe: 'أسابيع إلى شهور',
+    whatCouldChangeIt: 'تباطؤ التضخم الأمريكي وتراجع توقعات رفع الفائدة لاحقاً، أو استمرار الفارق المرتفع في عوائد أذون الخزانة المصرية.',
+    takeaway: 'هذا أهم عامل خارجي يدعو للحذر وعدم التعجل في التخلي عن كامل التحوط الدولاري.'
+  },
+  {
+    id: 'ev_inflation_nov26',
+    title: 'التضخم السنوي في المدن يرتفع إلى 14.3% في نوفمبر',
+    date: '2026-12-10',
+    category: 'inflation',
+    source: 'الجهاز المركزي للتعبئة العامة والإحصاء (CAPMAS)',
+    sourceUrl: 'https://www.cbe.org.eg/en/economic-research/statistics/inflation-rates',
+    dataType: 'official',
+    whatHappened: 'تسارع معدل التضخم السنوي بالحضر لأول مرة منذ أربعة أشهر ليصل إلى 14.3% في نوفمبر 2026 مقابل 12.7% في أكتوبر.',
+    whyItMatters: 'تآكل القوة الشرائية للجنيه يقلص العائد الحقيقي من الودائع والأذون، كما يبقي الباب مغلقاً مؤقتاً أمام خفض سريع لأسعار الفائدة.',
+    egpImpact: 'سلبي',
+    usdDirection: 'ضغط تدريجي على الجنيه',
+    impactStrength: 'متوسط',
+    probability: 'متوسطة',
+    timeframe: 'أسابيع إلى شهور',
+    whatCouldChangeIt: 'تهدئة أسعار الغذاء والطاقة أو استقرار سعر الصرف خلال الربع الأول من 2027.',
+    takeaway: 'احسب دائماً عائد أذون الخزانة بعد الضريبة ومقابل التضخم الفعلي وليس العائد الاسمي المعلن فقط.'
+  },
+  {
+    id: 'ev_reserves_nov26',
+    title: 'الاحتياطي النقدي الأجنبي يسجل 57.57 مليار دولار',
+    date: '2026-12-08',
+    category: 'reserves',
+    source: 'البنك المركزي المصري',
+    sourceUrl: 'https://www.cbe.org.eg/en/news-publications/news',
+    dataType: 'official',
+    whatHappened: 'ارتفع صافي الاحتياطيات الدولية إلى 57,569.7 مليون دولار بنهاية نوفمبر 2026، بزيادة تقارب 6.1 مليار دولار مقارنة بديسمبر 2025.',
+    whyItMatters: 'تعزيز «وسادة الأمان» الدولارية للبنك المركزي، مع تعافي إيرادات قناة السويس (724 مليون دولار في أكتوبر) وتحويلات المصريين (33.9 مليار دولار في 8 شهور).',
+    egpImpact: 'إيجابي',
+    usdDirection: 'دعم لاستقرار الجنيه',
+    impactStrength: 'متوسط',
+    probability: 'متوسطة إلى مرتفعة',
+    timeframe: 'شهور',
+    whatCouldChangeIt: 'ارتفاع التزامات سداد الدين الخارجي أو تراجع مفاجئ في إيرادات السياحة أو الملاحة بالبحر الأحمر.',
+    takeaway: 'المؤشر يعزز الاستقرار النسبي على المدى القصير، لكنه لا يمنع التذبذبات اليومية في سعر الصرف.'
+  }
+];
+
+export const INITIAL_STOCKS = [
+  {
+    id: 'COMI',
+    ticker: 'COMI',
+    name: 'البنك التجاري الدولي – مصر (CIB)',
+    sector: 'البنوك',
+    price: 129.97,
+    changePct: 1.55,
+    priceDate: '2026-12-23',
+    source: 'مباشر / البورصة المصرية / Stock Analysis',
+    sourceUrl: 'https://english.mubasher.info/markets/EGX/stocks/COMI',
+    dataType: 'market',
+    volume: null,
+    marketCapB: 442.57, // 3,405,139,100 * 129.97 (تقديري من عدد الأسهم الرسمي)
+    pe: 7.08,
+    forwardPe: 5.52,
+    eps: null,
+    earningsGrowthPct: null,
+    dividendPerShare: 6.0,
+    dividendYieldPct: 4.74,
+    week52Low: 98.30,
+    week52High: 145.01,
+    rsi: null,
+    macdSignal: null,
+    maTrend: null,
+    support: null,
+    resistance: null,
+    disclosureNote: 'توزيع نقدي معلن 6.00 جنيه للسهم (كوبون 49 في أبريل 2026) مع موافقة مبدئية للبنك على إطلاق نشاط رقمي جديد (yomo).',
+    risks: 'حساسية قطاع البنوك لقرارات الضرائب أو الفائدة، ونقص بيانات المؤشرات الفنية اليومية الكاملة (RSI/MACD) ضمن المصدر المجلب.',
+    suggestedEntryLow: null,
+    suggestedEntryHigh: null,
+    targetPrice: null,
+    horizon: '6 إلى 12 شهراً',
+    riskLevel: 'متوسط',
+    sectorStrength: 76,
+    newsScore: 72,
+    liquidityScore: 92,
+    financialStrengthOverride: 84
+  },
+  {
+    id: 'FWRY',
+    ticker: 'FWRY',
+    name: 'فوري لتكنولوجيا البنوك والمدفوعات الإلكترونية',
+    sector: 'التكنولوجيا المالية',
+    price: 17.98,
+    changePct: 0.0,
+    priceDate: '2026-12-23',
+    source: 'Investing.com',
+    sourceUrl: 'https://www.investing.com/equities/fawry-banking-and-payment',
+    dataType: 'market',
+    volume: null,
+    marketCapB: 60.67,
+    pe: 19.33, // 17.98 / 0.93
+    forwardPe: null,
+    eps: 0.93,
+    earningsGrowthPct: null,
+    dividendPerShare: 0,
+    dividendYieldPct: 0,
+    week52Low: 14.92,
+    week52High: 21.66,
+    rsi: null,
+    macdSignal: 'محايد',
+    maTrend: 'محايد',
+    support: null,
+    resistance: null,
+    disclosureNote: 'إعلان النتائج القادمة متوقع في 3 مارس 2027. متوسط السعر المستهدف المنشور من المحللين: 27.18 جنيه (تقديرات سوق منشورة وليس ضماناً).',
+    risks: 'مضاعف الربحية أعلى من قطاع البنوك، وحساسية التقييم لاستمرار الفائدة المرتفعة عند 20%.',
+    suggestedEntryLow: null,
+    suggestedEntryHigh: null,
+    targetPrice: 27.18,
+    horizon: '12 شهراً',
+    riskLevel: 'متوسط إلى مرتفع',
+    sectorStrength: 74,
+    newsScore: 68,
+    liquidityScore: 80,
+    financialStrengthOverride: 70
+  },
+  {
+    id: 'TMGH',
+    ticker: 'TMGH',
+    name: 'مجموعة طلعت مصطفى القابضة',
+    sector: 'العقارات',
+    price: 84.90,
+    changePct: 0.66,
+    priceDate: '2026-12-23',
+    source: 'مباشر / TradingView',
+    sourceUrl: 'https://english.mubasher.info/markets/EGX/stocks/TMGH',
+    dataType: 'market',
+    volume: null,
+    marketCapB: 173.80,
+    pe: null,
+    forwardPe: null,
+    eps: null,
+    earningsGrowthPct: null,
+    dividendPerShare: null,
+    dividendYieldPct: null,
+    week52Low: null,
+    week52High: null,
+    rsi: null,
+    macdSignal: null,
+    maTrend: null,
+    support: null,
+    resistance: null,
+    disclosureNote: 'بيانات القيمة السوقية (173.80 مليار جنيه بتاريخ 24 ديسمبر 2026) متوفرة، لكن مضاعف الربحية ونمو الأرباح غير متوفرين ضمن اللقطة الحالية.',
+    risks: 'ارتفاع أسعار الفائدة يؤثر على تكلفة التمويل العقاري وطلب الشراء، مع عدم كفاية البيانات المالية التفصيلية لإصدار توصية شراء.',
+    suggestedEntryLow: null,
+    suggestedEntryHigh: null,
+    targetPrice: null,
+    horizon: null,
+    riskLevel: 'متوسط إلى مرتفع',
+    sectorStrength: null,
+    newsScore: null,
+    liquidityScore: 88,
+    financialStrengthOverride: null
+  },
+  {
+    id: 'ABUK',
+    ticker: 'ABUK',
+    name: 'أبو قير للأسمدة والصناعات الكيماوية',
+    sector: 'الموارد الأساسية',
+    price: null, // السعر الحالي الدقيق غير متوفر ضمن اللقطة الموثقة
+    changePct: null,
+    priceDate: null,
+    source: 'Stock Analysis / البورصة المصرية',
+    sourceUrl: 'https://stockanalysis.com/quote/egx/ABUK/market-cap/',
+    dataType: 'market',
+    volume: null,
+    marketCapB: 87.44,
+    pe: null,
+    forwardPe: null,
+    eps: null,
+    earningsGrowthPct: null,
+    dividendPerShare: null,
+    dividendYieldPct: null,
+    week52Low: null,
+    week52High: null,
+    rsi: null,
+    macdSignal: null,
+    maTrend: null,
+    support: null,
+    resistance: null,
+    disclosureNote: 'توفر السجل القيمة السوقية (87.44 مليار جنيه بتاريخ 22 ديسمبر 2026) فقط؛ يمكنك إدخال السعر والمضاعف يدوياً لتفعيل التقييم.',
+    risks: 'بيانات السعر والأرباح غير متوفرة حالياً – لا يُنصح بأي قرار شراء قبل تحديث البيانات الرسمية.',
+    suggestedEntryLow: null,
+    suggestedEntryHigh: null,
+    targetPrice: null,
+    horizon: null,
+    riskLevel: 'غير محدد',
+    sectorStrength: null,
+    newsScore: null,
+    liquidityScore: null,
+    financialStrengthOverride: null
+  }
+];
+
+export const INITIAL_ALERTS = [
+  {
+    id: 'al_cbe_dec26',
+    title: 'قرار جديد من البنك المركزي قد يؤثر على الدولار',
+    summary: 'ثبّت البنك المركزي أسعار الفائدة عند 20% للإيداع و21% للإقراض في اجتماع 17 ديسمبر 2026 بعد رفعها 1% في أكتوبر.',
+    egpImpact: 'محايد إلى إيجابي',
+    timeframe: 'أسابيع',
+    importance: 'مهم',
+    category: 'cbe',
+    action: 'قارن صافي عائد أذون الخزانة بعد الضريبة (نحو 20%–21%) مع توقعاتك لتحرك الدولار قبل التحويل.',
+    createdAt: '2026-12-17T18:00:00Z',
+    source: 'البنك المركزي المصري',
+    read: false
+  },
+  {
+    id: 'al_imf_dec26',
+    title: 'صندوق النقد يتيح 2.3 مليار دولار بعد المراجعة النهائية',
+    summary: 'إتمام المراجعة الثامنة والأخيرة لبرنامج EFF يدعم الاحتياطي النقدي ويخفف ضغط السيولة الدولارية قصيرة الأجل.',
+    egpImpact: 'إيجابي',
+    timeframe: 'أيام',
+    importance: 'عاجل',
+    category: 'imf',
+    action: 'راقب رد فعل سعر الصرف الرسمي وسوق السندات؛ لا تندفع للبيع أو الشراء بناءً على خبر واحد.',
+    createdAt: '2026-12-11T20:00:00Z',
+    source: 'صندوق النقد الدولي',
+    read: false
+  },
+  {
+    id: 'al_fed_dec26',
+    title: 'تطور عالمي مهم: الفيدرالي يرفع الفائدة الأمريكية',
+    summary: 'رفع الفيدرالي الفائدة 25 نقطة أساس إلى 4.00%–4.25%، مما يعزز جاذبية الدولار عالمياً ويضغط على الأسواق الناشئة.',
+    egpImpact: 'سلبي',
+    timeframe: 'أسابيع',
+    importance: 'عاجل',
+    category: 'fed',
+    action: 'احتفظ بجزء متوازن من السيولة الدولارية كتحوط، وراقب تدفقات الأجانب في أذون الخزانة.',
+    createdAt: '2026-12-09T19:15:00Z',
+    source: 'الاحتياطي الفيدرالي الأمريكي',
+    read: true
+  },
+  {
+    id: 'al_inf_dec26',
+    title: 'ارتفاع التضخم السنوي بالحضر إلى 14.3%',
+    summary: 'بيانات الجهاز المركزي للإحصاء لشهر نوفمبر أظهرت تسارع التضخم من 12.7% إلى 14.3% سنوياً.',
+    egpImpact: 'سلبي',
+    timeframe: 'شهور',
+    importance: 'مهم',
+    category: 'inflation',
+    action: 'أعد تقييم العائد الحقيقي على مدخراتك بالجنيه بعد خصم الضريبة والتضخم.',
+    createdAt: '2026-12-10T10:30:00Z',
+    source: 'CAPMAS',
+    read: true
+  }
+];
+
+export const INITIAL_FORECASTS = [
+  {
+    id: 'fc_2026_12_17',
+    createdAt: '2026-12-17',
+    subject: 'اتجاه الدولار بعد تثبيت الفائدة الأمريكية والمصرية',
+    direction: 'استقرار نسبي مع قابلية تذبذب محدود',
+    timeframe: '4 أسابيع',
+    baselineUsd: 54.10,
+    targetDate: '2027-01-14',
+    actualUsd: null,
+    outcome: 'قيد المتابعة',
+    accuracyNote: 'تُقيّم دقة التوقع تلقائياً عند إدخال السعر الفعلي في تاريخ الاستحقاق.',
+    sourceBasis: 'قرار المركزي المصري (17 ديسمبر) + الفيدرالي الأمريكي (9 ديسمبر) + الاحتياطي النقدي (57.57B$)',
+    isAI: false
+  }
+];

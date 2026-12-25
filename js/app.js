@@ -1,0 +1,193 @@
+/**
+ * مستثمري – نقطة الدخول الرئيسية وإدارة التوجيه (SPA خفيف بدون مكتبات)
+ */
+
+import { loadAppState, refreshLiveFxRate } from './data-service.js';
+import { closeModal, showToast } from './ui-helpers.js';
+import { renderHomePage } from './pages/home.js';
+import { renderFxPage } from './pages/fx.js';
+import { renderEgxPage } from './pages/egx.js';
+import { renderPortfolioPage } from './pages/portfolio.js';
+import { renderAlertsPage } from './pages/alerts.js';
+import { renderSettingsPage } from './pages/settings.js';
+
+let appState = null;
+let currentRoute = 'home';
+let currentSub = '';
+
+const ROUTE_SUBTITLES = {
+  home: 'الملخص اليومي للاقتصاد المصري',
+  fx: 'سعر الصرف، أذون الخزانة، واستثمارات الأجانب',
+  egx: 'البورصة المصرية ونظام اكتشاف الفرص',
+  portfolio: 'محفظتك الاستثمارية الشخصية',
+  alerts: 'التنبيهات الذكية والانتقائية',
+  settings: 'الإعدادات، المصادر، وسجل دقة التوقعات'
+};
+
+function parseHash() {
+  const raw = (location.hash || '#home').replace(/^#/, '');
+  const [main, sub] = raw.split('/');
+  const valid = ['home', 'fx', 'egx', 'portfolio', 'alerts', 'settings'];
+  return {
+    route: valid.includes(main) ? main : 'home',
+    sub: sub || ''
+  };
+}
+
+function updateNavUI(route) {
+  document.querySelectorAll('[data-route]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.route === route);
+  });
+  const subEl = document.getElementById('header-subtitle');
+  if (subEl) subEl.textContent = ROUTE_SUBTITLES[route] || '';
+
+  const unread = (appState?.alerts || []).filter((a) => !a.read).length;
+  const sideBadge = document.getElementById('side-alert-badge');
+  const bottomBadge = document.getElementById('bottom-alert-badge');
+  [sideBadge, bottomBadge].forEach((b) => {
+    if (!b) return;
+    b.hidden = unread <= 0;
+    b.textContent = unread > 9 ? '9+' : String(unread);
+  });
+}
+
+function renderCurrentRoute() {
+  const container = document.getElementById('app-content');
+  if (!container || !appState) return;
+
+  updateNavUI(currentRoute);
+
+  const actions = {
+    navigate,
+    reloadState,
+    closeModal
+  };
+
+  switch (currentRoute) {
+    case 'home':
+      renderHomePage(container, appState, actions);
+      break;
+    case 'fx':
+      renderFxPage(container, appState, actions, currentSub || 'exchange');
+      break;
+    case 'egx':
+      renderEgxPage(container, appState, actions);
+      break;
+    case 'portfolio':
+      renderPortfolioPage(container, appState, actions);
+      break;
+    case 'alerts':
+      renderAlertsPage(container, appState, actions);
+      break;
+    case 'settings':
+      renderSettingsPage(container, appState, actions);
+      break;
+    default:
+      renderHomePage(container, appState, actions);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function navigate(target) {
+  const nextHash = `#${target}`;
+  if (location.hash === nextHash) {
+    const parsed = parseHash();
+    currentRoute = parsed.route;
+    currentSub = parsed.sub;
+    renderCurrentRoute();
+  } else {
+    location.hash = nextHash;
+  }
+}
+
+async function reloadState(shouldRender = true) {
+  appState = await loadAppState();
+  if (shouldRender) renderCurrentRoute();
+  else updateNavUI(currentRoute);
+}
+
+function updateOnlineStatus() {
+  const offline = !navigator.onLine;
+  const banner = document.getElementById('offline-banner');
+  const sidePill = document.getElementById('connection-status-side');
+  if (banner) banner.hidden = !offline;
+  if (sidePill) {
+    const dot = sidePill.querySelector('.status-dot');
+    const txt = sidePill.querySelector('span:last-child');
+    if (dot) dot.classList.toggle('offline', offline);
+    if (txt) txt.textContent = offline ? 'وضع بدون إنترنت' : 'يعمل محلياً';
+  }
+}
+
+async function registerSW() {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    try {
+      await navigator.serviceWorker.register('./sw.js');
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'NAVIGATE' && event.data.url) {
+          const hashIdx = event.data.url.indexOf('#');
+          if (hashIdx >= 0) navigate(event.data.url.slice(hashIdx + 1));
+        }
+      });
+    } catch {
+      // ignore SW registration failure in restricted environments
+    }
+  }
+}
+
+async function init() {
+  // Bind navigation buttons
+  document.querySelectorAll('[data-route]').forEach((btn) => {
+    btn.addEventListener('click', () => navigate(btn.dataset.route));
+  });
+
+  document.getElementById('btn-open-menu')?.addEventListener('click', () => navigate('settings'));
+
+  // Modal close handlers
+  document.getElementById('modal-close')?.addEventListener('click', closeModal);
+  document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
+    if (e.target.id === 'modal-backdrop') closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Live FX Refresh button
+  const refreshBtn = document.getElementById('btn-refresh-data');
+  refreshBtn?.addEventListener('click', async () => {
+    if (!appState) return;
+    refreshBtn.classList.add('spinning');
+    refreshBtn.disabled = true;
+    const res = await refreshLiveFxRate(appState.indicators.usd_egp);
+    refreshBtn.classList.remove('spinning');
+    refreshBtn.disabled = false;
+
+    if (res.ok) {
+      showToast(`تم تحديث السعر الفوري للدولار: ${res.rate.toFixed(2)} ج.م`, 'success');
+      await reloadState(true);
+    } else {
+      showToast(res.error, 'warn', 4000);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const parsed = parseHash();
+    currentRoute = parsed.route;
+    currentSub = parsed.sub;
+    renderCurrentRoute();
+  });
+
+  window.addEventListener('online', updateOnlineStatus);
+  window.addEventListener('offline', updateOnlineStatus);
+  updateOnlineStatus();
+
+  const initial = parseHash();
+  currentRoute = initial.route;
+  currentSub = initial.sub;
+
+  await reloadState(true);
+  registerSW();
+}
+
+init();

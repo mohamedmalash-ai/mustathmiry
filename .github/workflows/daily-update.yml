@@ -1,0 +1,22 @@
+name: Mustathmiry Daily Check
+
+on:
+  schedule:
+    # يعمل يومياً الساعة 12:00 ظهراً بتوقيت القاهرة (10:00 UTC)
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+jobs:
+  check-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run FX check and optional Telegram notification
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_THRESHOLD_PCT: '1.0'
+        run: node automation/fetch-and-notify.mjs
