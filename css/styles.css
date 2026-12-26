@@ -108,10 +108,9 @@ a:hover {
 
 .num {
   font-variant-numeric: tabular-nums;
-  direction: ltr;
-  unicode-bidi: isolate-override;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
   display: inline-block;
-  text-align: left;
 }
 
 /* =========================================================
@@ -141,29 +140,30 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 30;
-  height: calc(var(--header-h) + var(--safe-top));
-  padding: var(--safe-top) 16px 0;
-  background: rgba(245, 246, 243, 0.88);
+  min-height: calc(var(--header-h) + var(--safe-top));
+  padding: calc(var(--safe-top) + 6px) 14px 6px;
+  background: rgba(245, 246, 243, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 0;
+  flex: 1;
 }
 
 .mobile-logo {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   object-fit: cover;
   flex-shrink: 0;
   box-shadow: var(--shadow-sm);
@@ -172,15 +172,26 @@ a:hover {
 .header-title-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .header-brand {
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 460px) {
+  .header-brand {
+    font-size: 1.04rem;
+  }
 }
 
 .header-subtitle {
