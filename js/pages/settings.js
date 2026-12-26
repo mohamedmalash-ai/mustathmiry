@@ -186,8 +186,8 @@ export function renderSettingsPage(container, state, actions) {
       telegramChatId: container.querySelector('#tg-chat').value.trim()
     };
     const r = await sendTelegramAlert({
-      title: 'رسالة اختبار من تطبيق مستثمري',
-      summary: 'تم ربط البوت بنجاح لاستقبال التنبيهات الاقتصادية الذكية.',
+      title: 'رسالة اختبار من My Investment Advisor',
+      summary: 'تم ربط البوت بنجاح لاستقبال التنبيهات الاقتصادية المباشرة.',
       egpImpact: 'محايد',
       timeframe: 'فوري',
       importance: 'للمتابعة',

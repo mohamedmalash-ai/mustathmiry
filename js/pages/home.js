@@ -1,5 +1,5 @@
 /**
- * مستثمري – الصفحة الرئيسية (الملخص اليومي)
+ * My Investment Advisor – الصفحة الرئيسية (الملخص اليومي المباشر)
  */
 
 import { buildDailyDigest } from '../analysis-engine.js';
@@ -19,19 +19,22 @@ import {
 export function renderHomePage(container, state, actions) {
   const { indicators, events, stocks, settings } = state;
   const usd = indicators.usd_egp || {};
+  const macro = indicators.macro_external || {};
   const digest = buildDailyDigest(indicators, stocks);
-  const topEvents = events.slice(0, 4);
+  const topEvents = events.slice(0, 5);
 
   const displayRate = usd.spotRef || usd.mid || usd.sell || null;
   const spotDiffNote = usd.spotUpdatedAt
-    ? `تحديث مرجعي فوري: ${fmtDateAr(usd.spotUpdatedAt)} (${usd.spotSource || 'مصدر مالي'})`
+    ? `تحديث مباشر: ${fmtDateAr(usd.spotUpdatedAt)} (${usd.spotSource || 'مصدر مالي'})`
     : `آخر تحديث رسمي: ${fmtDateAr(usd.updatedAt)}`;
+
+  const crosses = usd.crosses || {};
 
   container.innerHTML = `
     <section class="card-hero" aria-label="حالة الاقتصاد والدولار">
       <div class="hero-top">
         <div>
-          <div class="hero-label">سعر الدولار مقابل الجنيه المصري</div>
+          <div class="hero-label">سعر الدولار مقابل الجنيه المصري (مباشر)</div>
           <div class="hero-rate-row">
             <span class="hero-rate num">${displayRate != null ? fmtNum(displayRate, 2) : '—'}</span>
             <span class="hero-unit">ج.م لكل دولار</span>
@@ -47,13 +50,25 @@ export function renderHomePage(container, state, actions) {
         ${usd.weeklyChangePct != null ? `<span>أسبوعياً: <strong>${fmtPct(usd.weeklyChangePct, 2, true)}</strong></span>` : ''}
       </div>
 
+      ${crosses.eurEgp || crosses.sarEgp || macro.goldUsd ? `
+        <div class="cross-strip">
+          ${crosses.eurEgp ? `<span class="cross-pill">يورو <strong class="num">${fmtNum(crosses.eurEgp, 2)}</strong></span>` : ''}
+          ${crosses.gbpEgp ? `<span class="cross-pill">إسترليني <strong class="num">${fmtNum(crosses.gbpEgp, 2)}</strong></span>` : ''}
+          ${crosses.sarEgp ? `<span class="cross-pill">ريال <strong class="num">${fmtNum(crosses.sarEgp, 2)}</strong></span>` : ''}
+          ${crosses.aedEgp ? `<span class="cross-pill">درهم <strong class="num">${fmtNum(crosses.aedEgp, 2)}</strong></span>` : ''}
+          ${macro.goldUsd ? `<span class="cross-pill">ذهب عالمي <strong class="num">$${fmtNum(macro.goldUsd, 0)}</strong></span>` : ''}
+          ${macro.brentUsd ? `<span class="cross-pill">برنت <strong class="num">$${fmtNum(macro.brentUsd, 1)}</strong></span>` : ''}
+          ${macro.dxyValue ? `<span class="cross-pill" dir="ltr">DXY <strong class="num">${fmtNum(macro.dxyValue, 2)}</strong></span>` : ''}
+        </div>
+      ` : ''}
+
       <div class="hero-summary">
         ${escapeHtml(digest.factorBrief)}
       </div>
 
       <div class="hero-footer">
         <span>${escapeHtml(spotDiffNote)}</span>
-        <span>المصدر الرسمي: ${escapeHtml(usd.source || 'البنك المركزي المصري')}</span>
+        <span>الرسمي: ${escapeHtml(usd.source || 'البنك المركزي المصري')}</span>
       </div>
     </section>
 
@@ -74,10 +89,10 @@ export function renderHomePage(container, state, actions) {
       </button>
       <button class="quick-link-card" type="button" data-nav="egx">
         <div>
-          <div class="quick-link-title">البورصة المصرية</div>
+          <div class="quick-link-title">البورصة المصرية (${stocks.length} أسهم)</div>
           <div class="quick-link-sub"><span dir="ltr">EGX30: ${indicators.egx_market?.egx30 ? fmtNum(indicators.egx_market.egx30.value, 0) : '—'}</span></div>
         </div>
-        <span class="badge badge-pos">فرص</span>
+        <span class="badge badge-pos">مباشر</span>
       </button>
     </section>
 
@@ -117,13 +132,13 @@ export function renderHomePage(container, state, actions) {
 
       <div class="source-line">
         ${dataTypeBadge('estimate')}
-        <span>ملخص مبني تلقائياً على البيانات الرسمية والمالية المحفوظة محلياً؛ هذه ليست نصيحة مالية إلزامية.</span>
+        <span>ملخص مبني تلقائياً على البيانات الحية والرسمية المحفوظة؛ هذه ليست نصيحة مالية إلزامية.</span>
       </div>
     </section>
 
     <section aria-label="أهم الأخبار والأحداث الاقتصادية">
       <div class="section-header">
-        <h2>أهم الأحداث الاقتصادية (${topEvents.length})</h2>
+        <h2>أهم الأخبار والأحداث (${topEvents.length})</h2>
         <button class="btn btn-secondary btn-sm" type="button" data-nav="fx/exchange">التحليل الكامل</button>
       </div>
 
@@ -131,14 +146,17 @@ export function renderHomePage(container, state, actions) {
         ${topEvents.map((ev) => `
           <article class="event-card">
             <div class="event-head">
-              <h3 class="event-title">${escapeHtml(ev.title)}</h3>
-              <span class="text-xs text-muted">${fmtDateAr(ev.date)}</span>
+              <h3 class="event-title">
+                ${ev.sourceUrl ? `<a href="${escapeHtml(ev.sourceUrl)}" target="_blank" rel="noopener" style="color:inherit;">${escapeHtml(ev.title)}</a>` : escapeHtml(ev.title)}
+              </h3>
+              <span class="text-xs text-muted">${fmtDateAr(ev.publishedAt || ev.date)}</span>
             </div>
             <div class="event-qa">
               <p><strong>ماذا حدث؟</strong> ${escapeHtml(ev.whatHappened)}</p>
               <p><strong>لماذا يهمني؟</strong> ${escapeHtml(ev.whyItMatters)}</p>
             </div>
             <div class="event-tags">
+              ${ev.isLiveNews ? `<span class="badge badge-pos">خبر حيّ</span>` : ''}
               ${impactBadge(`الجنيه: ${ev.egpImpact}`)}
               <span class="badge badge-neutral">التأثير: ${escapeHtml(ev.timeframe)}</span>
               ${dataTypeBadge(ev.dataType)}
@@ -161,7 +179,7 @@ export function renderHomePage(container, state, actions) {
         openModal('تحليل الذكاء الاصطناعي الاختياري', `
           <div class="notice-box notice-info">
             <strong>المحرك المحلي يعمل حالياً بدون أي مفتاح API</strong>
-            <p>الخلاصة الظاهرة أمامك مبنية محلياً على القواعد الاقتصادية والبيانات الرسمية الموثقة. لتفعيل تلخيص إضافي بالذكاء الاصطناعي (Gemini أو OpenAI)، أدخل مفتاحك في صفحة الإعدادات — ويُحفظ على جهازك فقط.</p>
+            <p>الخلاصة الظاهرة أمامك مبنية تلقائياً على البيانات الحية والرسمية. لتفعيل تلخيص إضافي بالذكاء الاصطناعي (Gemini أو OpenAI)، أدخل مفتاحك في صفحة الإعدادات — ويُحفظ على جهازك فقط.</p>
           </div>
           <button class="btn btn-primary btn-block" id="go-settings-ai" type="button">فتح إعدادات AI API</button>
         `, (body) => {
@@ -185,26 +203,25 @@ export function renderHomePage(container, state, actions) {
       }
 
       const r = resp.result;
-      const forecastRec = {
+      await saveForecast({
         id: `fc_ai_${Date.now()}`,
         createdAt: new Date().toISOString().slice(0, 10),
         subject: 'تحليل ذكي للخلاصة اليومية',
         direction: `${r.egpImpact || 'محايد'} (${r.timeframe || 'غير محدد'})`,
         timeframe: r.timeframe || 'أسابيع',
-        baselineUsd: usd.mid || usd.sell || null,
+        baselineUsd: usd.spotRef || usd.mid || null,
         targetDate: null,
         actualUsd: null,
         outcome: 'قيد المتابعة',
         accuracyNote: r.riskNote || '',
-        sourceBasis: `AI (${resp.provider}) استناداً إلى لقطة ${usd.updatedAt || '2026-12-24'}`,
+        sourceBasis: `AI (${resp.provider})`,
         isAI: true
-      };
-      await saveForecast(forecastRec);
+      });
       await actions.reloadState(false);
 
       openModal('نتيجة التحليل الذكي (محفوظة في السجل)', `
         <div class="notice-box notice-info">
-          <strong>استند التحليل حصرياً إلى الأرقام الرسمية المحفوظة محلياً</strong>
+          <strong>استند التحليل حصرياً إلى الأرقام الحية والرسمية المحفوظة</strong>
           <span>المزود: ${escapeHtml(resp.provider)} • ${fmtDateAr(resp.generatedAt)}</span>
         </div>
         <div class="event-qa">

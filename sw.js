@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mustathmiry-shell-v1.0.1';
+const CACHE_NAME = 'my-investment-advisor-v2.0.0';
 
 const APP_SHELL = [
   './',
@@ -45,10 +45,18 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // External API calls: network-first, no caching of stale financial data
-  if (url.origin !== self.location.origin) {
+  // External APIs AND live-snapshot.json: always network-first so data stays genuinely live
+  if (url.origin !== self.location.origin || url.pathname.includes('/data/live-snapshot.json')) {
     event.respondWith(
-      fetch(request).catch(() => caches.match(request))
+      fetch(request, { cache: 'no-store' })
+        .then((response) => {
+          if (response && response.ok && url.pathname.includes('/data/live-snapshot.json')) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./data/live-snapshot.json', clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(url.pathname.includes('/data/live-snapshot.json') ? './data/live-snapshot.json' : request))
     );
     return;
   }
@@ -70,12 +78,11 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Handle Web Push events when a push server / scheduled service sends a notification
 self.addEventListener('push', (event) => {
   let payload = {
-    title: 'مستثمري – تطور اقتصادي جديد',
+    title: 'My Investment Advisor – تطور اقتصادي جديد',
     body: 'هناك تطور مهم قد يؤثر على الدولار أو قراراتك الاستثمارية.',
-    tag: 'mustathmiry-alert',
+    tag: 'mia-alert',
     url: './index.html#alerts'
   };
 
@@ -94,7 +101,7 @@ self.addEventListener('push', (event) => {
       badge: './icons/icon-192.png',
       dir: 'rtl',
       lang: 'ar',
-      tag: payload.tag || 'mustathmiry-alert',
+      tag: payload.tag || 'mia-alert',
       data: { url: payload.url || './index.html#alerts' }
     })
   );

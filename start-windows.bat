@@ -1,9 +1,9 @@
 @echo off
 chcp 65001 >nul
-title Mustathmiry - مستثمري
+title My Investment Advisor
 echo.
 echo ==========================================
-echo   جاري تشغيل تطبيق مستثمري على جهازك...
+echo   جاري تشغيل My Investment Advisor...
 echo   اترك هذه النافذة مفتوحة أثناء الاستخدام
 echo ==========================================
 echo.
@@ -32,8 +32,8 @@ if %errorlevel%==0 (
 )
 
 echo لم يتم العثور على Python أو Node.js على جهازك.
-echo يمكنك تشغيل التطبيق بدون أي برامج عبر رفع هذا المجلد على:
-echo https://app.netlify.com/drop
+echo يمكنك فتح الموقع مباشرة عبر:
+echo https://mohamedmalash-ai.github.io/mustathmiry/
 echo.
 pause
 

@@ -1,22 +1,36 @@
-name: Mustathmiry Daily Check
+name: My Investment Advisor – Live Data Update
 
 on:
   schedule:
-    # يعمل يومياً الساعة 12:00 ظهراً بتوقيت القاهرة (10:00 UTC)
-    - cron: '0 10 * * *'
+    # يعمل تلقائياً كل 6 ساعات على مدار اليوم لتحديث البيانات الحية مجاناً
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  check-and-notify:
+  update-live-data:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Run FX check and optional Telegram notification
+      - name: Fetch live FX, global markets, EGX stocks, technicals & Arabic news
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ALERT_THRESHOLD_PCT: '1.0'
+          ALERT_THRESHOLD_PCT: '0.8'
         run: node automation/fetch-and-notify.mjs
+      - name: Commit & push live-snapshot.json if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-snapshot.json
+          if git diff --staged --quiet; then
+            echo "No changes to live snapshot."
+          else
+            git commit -m "chore(live): تحديث البيانات الحية تلقائياً"
+            git push
+          fi

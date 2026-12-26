@@ -120,6 +120,14 @@ export function renderEgxPage(container, state, actions) {
                   <span class="text-xs text-muted">${stock.priceDate ? `تحديث: ${fmtDateAr(stock.priceDate)}` : UNAVAILABLE_TEXT}</span>
                 </div>
 
+                ${stock.rsi != null || stock.maTrend ? `
+                  <div class="event-tags">
+                    ${stock.rsi != null ? `<span class="badge badge-neutral" dir="ltr">RSI: ${stock.rsi}</span>` : ''}
+                    ${stock.macdSignal ? `<span class="badge ${stock.macdSignal === 'إيجابي' ? 'badge-pos' : stock.macdSignal === 'سلبي' ? 'badge-neg' : 'badge-neutral'}">MACD: ${stock.macdSignal}</span>` : ''}
+                    ${stock.maTrend ? `<span class="badge ${stock.maTrend === 'صاعد' ? 'badge-pos' : stock.maTrend === 'هابط' ? 'badge-neg' : 'badge-neutral'}">${stock.maTrend}</span>` : ''}
+                  </div>
+                ` : ''}
+
                 <div class="stock-score-row">
                   <span class="text-xs fw-700">${ev.score != null ? `التقييم: ${ev.score}/100` : 'بانتظار استكمال البيانات'}</span>
                   <div class="bar-track"><div class="bar-fill ${barClass}" style="width:${ev.score != null ? ev.score : 0}%"></div></div>
@@ -192,14 +200,24 @@ function openStockDetailModal(stock, actions) {
       </div>
     ` : ''}
 
+    ${Array.isArray(stock.recentCloses) && stock.recentCloses.length >= 2 ? `
+      <div>
+        <h3 style="font-size:0.9rem; margin-bottom:6px;">حركة السهم (آخر 10 جلسات)</h3>
+        ${renderLineChart(stock.recentCloses, { height: 150, unit: 'ج.م', decimals: 2, ariaLabel: `حركة سهم ${stock.ticker}` })}
+      </div>
+    ` : ''}
+
     <div class="compact-list">
       <div class="compact-kv"><span class="k">القيمة السوقية</span><span class="v">${stock.marketCapB != null ? `${fmtNum(stock.marketCapB, 2)} مليار ج.م` : UNAVAILABLE_TEXT}</span></div>
+      <div class="compact-kv"><span class="k">حجم التداول (آخر جلسة)</span><span class="v">${stock.volume != null ? `<span class="num">${fmtNum(stock.volume, 0)}</span> سهم` : UNAVAILABLE_TEXT}</span></div>
       <div class="compact-kv"><span class="k">مضاعف الربحية (P/E)</span><span class="v">${stock.pe != null ? fmtNum(stock.pe, 2) : UNAVAILABLE_TEXT}</span></div>
       <div class="compact-kv"><span class="k">ربحية السهم (EPS)</span><span class="v">${stock.eps != null ? `${fmtNum(stock.eps, 2)} ج.م` : UNAVAILABLE_TEXT}</span></div>
       <div class="compact-kv"><span class="k">التوزيعات النقدية / العائد</span><span class="v">${stock.dividendPerShare != null ? `${fmtNum(stock.dividendPerShare, 2)} ج.م (${stock.dividendYieldPct ?? '—'}%)` : UNAVAILABLE_TEXT}</span></div>
-      <div class="compact-kv"><span class="k">نطاق 52 أسبوعاً</span><span class="v">${stock.week52Low != null && stock.week52High != null ? `${stock.week52Low} – ${stock.week52High}` : UNAVAILABLE_TEXT}</span></div>
-      <div class="compact-kv"><span class="k">RSI / MACD / المتوسطات</span><span class="v">${stock.rsi != null || stock.macdSignal || stock.maTrend ? `RSI: ${stock.rsi ?? '—'} | MACD: ${stock.macdSignal || '—'} | ${stock.maTrend || '—'}` : UNAVAILABLE_TEXT}</span></div>
-      <div class="compact-kv"><span class="k">السعر المستهدف المنشور</span><span class="v">${stock.targetPrice != null ? `${fmtNum(stock.targetPrice, 2)} ج.م (${upside})` : 'غير محدد'}</span></div>
+      <div class="compact-kv"><span class="k">نطاق 52 أسبوعاً</span><span class="v">${stock.week52Low != null && stock.week52High != null ? `<span dir="ltr">${stock.week52Low} – ${stock.week52High}</span>` : UNAVAILABLE_TEXT}</span></div>
+      <div class="compact-kv"><span class="k">RSI(14) / MACD / المتوسطات</span><span class="v">${stock.rsi != null || stock.macdSignal || stock.maTrend ? `RSI: <span class="num">${stock.rsi ?? '—'}</span> | MACD: ${stock.macdSignal || '—'} | ${stock.maTrend || '—'}` : UNAVAILABLE_TEXT}</span></div>
+      <div class="compact-kv"><span class="k">المتوسط المتحرك (20 / 50)</span><span class="v">${stock.sma20 != null ? `<span dir="ltr">${stock.sma20} / ${stock.sma50 ?? '—'}</span>` : UNAVAILABLE_TEXT}</span></div>
+      <div class="compact-kv"><span class="k">الدعم / المقاومة (20 جلسة)</span><span class="v">${stock.support != null && stock.resistance != null ? `<span dir="ltr">${stock.support} / ${stock.resistance}</span> ج.م` : UNAVAILABLE_TEXT}</span></div>
+      <div class="compact-kv"><span class="k">السعر المستهدف المنشور</span><span class="v">${stock.targetPrice != null ? `${fmtNum(stock.targetPrice, 2)} ج.م (<span dir="ltr">${upside}</span>)` : 'غير محدد'}</span></div>
       <div class="compact-kv"><span class="k">مستوى المخاطرة / المدة</span><span class="v">${escapeHtml(stock.riskLevel || 'غير محدد')} • ${escapeHtml(stock.horizon || 'غير محددة')}</span></div>
     </div>
 

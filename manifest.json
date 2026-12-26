@@ -1,14 +1,14 @@
 {
-  "name": "مستثمري – مساعدك الاقتصادي والاستثماري الشخصي",
-  "short_name": "مستثمري",
-  "description": "تطبيق شخصي خفيف باللغة العربية لمتابعة الاقتصاد المصري وسعر الدولار وأذون الخزانة والبورصة المصرية، مع ملخصات يومية واضحة وتنبيهات ذكية.",
+  "name": "My Investment Advisor",
+  "short_name": "My Advisor",
+  "description": "My Investment Advisor – تطبيق ذكاء اقتصادي واستثماري شخصي مباشر باللغة العربية لمتابعة الاقتصاد المصري وسعر الدولار وأذون الخزانة والبورصة المصرية.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F7F8F6",
+  "background_color": "#F5F6F3",
   "theme_color": "#0F5C4D",
   "categories": ["finance", "business", "news"],
   "icons": [
@@ -27,7 +27,7 @@
   ],
   "shortcuts": [
     {
-      "name": "الملخص اليومي",
+      "name": "الملخص اليومي المباشر",
       "short_name": "الرئيسية",
       "url": "./index.html#home"
     },

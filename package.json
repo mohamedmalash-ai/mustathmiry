@@ -1,13 +1,13 @@
 {
-  "name": "mustathmiry-pwa",
-  "version": "1.0.0",
+  "name": "my-investment-advisor",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "مستثمري – تطبيق ذكاء اقتصادي واستثماري شخصي باللغة العربية (PWA خفيف بدون خادم مدفوع)",
+  "description": "My Investment Advisor – تطبيق ذكاء اقتصادي واستثماري شخصي مباشر باللغة العربية (PWA)",
   "scripts": {
     "start": "python3 -m http.server 8080",
     "serve": "npx --yes serve -l 8080 .",
-    "update-bot": "node automation/fetch-and-notify.mjs"
+    "update-live": "node automation/fetch-and-notify.mjs"
   },
   "engines": {
     "node": ">=18"

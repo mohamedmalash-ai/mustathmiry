@@ -74,7 +74,7 @@ export function formatAlertForTelegram(alert) {
     `• *الأهمية:* ${alert.importance || 'مهم'}`,
     `• *ماذا أفعل؟* ${alert.action || ''}`,
     '',
-    `المصدر: ${alert.source || 'تطبيق مستثمري'}`
+    `المصدر: ${alert.source || 'My Investment Advisor'}`
   ].join('\n');
 }
 

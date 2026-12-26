@@ -188,7 +188,7 @@ export async function clearStore(store) {
 
 export async function exportAllData() {
   const snapshot = {
-    app: 'مستثمري',
+    app: 'My Investment Advisor',
     exportedAt: new Date().toISOString(),
     version: DB_VERSION,
     stores: {}

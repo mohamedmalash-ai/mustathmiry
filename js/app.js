@@ -1,8 +1,8 @@
 /**
- * مستثمري – نقطة الدخول الرئيسية وإدارة التوجيه (SPA خفيف بدون مكتبات)
+ * My Investment Advisor – نقطة الدخول الرئيسية والمزامنة الحية التلقائية
  */
 
-import { loadAppState, refreshLiveFxRate } from './data-service.js';
+import { loadAppState, syncLiveSnapshot, refreshLiveFxRate } from './data-service.js';
 import { closeModal, showToast } from './ui-helpers.js';
 import { renderHomePage } from './pages/home.js';
 import { renderFxPage } from './pages/fx.js';
@@ -14,11 +14,14 @@ import { renderSettingsPage } from './pages/settings.js';
 let appState = null;
 let currentRoute = 'home';
 let currentSub = '';
+let isSyncing = false;
+
+const AUTO_REFRESH_MS = 5 * 60 * 1000; // كل 5 دقائق أثناء فتح التطبيق
 
 const ROUTE_SUBTITLES = {
-  home: 'الملخص اليومي للاقتصاد المصري',
+  home: 'الملخص اليومي المباشر للاقتصاد المصري',
   fx: 'سعر الصرف، أذون الخزانة، واستثمارات الأجانب',
-  egx: 'البورصة المصرية ونظام اكتشاف الفرص',
+  egx: 'البورصة المصرية والأسهم والمؤشرات الفنية الحية',
   portfolio: 'محفظتك الاستثمارية الشخصية',
   alerts: 'التنبيهات الذكية والانتقائية',
   settings: 'الإعدادات، المصادر، وسجل دقة التوقعات'
@@ -32,6 +35,30 @@ function parseHash() {
     route: valid.includes(main) ? main : 'home',
     sub: sub || ''
   };
+}
+
+function setLiveStatus(mode, label) {
+  const chip = document.getElementById('live-status-chip');
+  const sidePill = document.getElementById('connection-status-side');
+  if (chip) {
+    chip.className = `live-chip ${mode === 'live' ? '' : mode}`;
+    chip.textContent = label;
+  }
+  if (sidePill) {
+    const dot = sidePill.querySelector('.status-dot');
+    const txt = sidePill.querySelector('span:last-child');
+    if (dot) dot.classList.toggle('offline', mode === 'stale' || !navigator.onLine);
+    if (txt) {
+      if (!navigator.onLine) txt.textContent = 'وضع بدون إنترنت';
+      else if (mode === 'syncing') txt.textContent = 'جاري المزامنة الحية...';
+      else if (appState?.liveMeta?.lastSnapshotAt) {
+        const t = new Date(appState.liveMeta.lastSnapshotAt).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        txt.textContent = `مباشر • آخر تحديث ${t}`;
+      } else {
+        txt.textContent = 'متصل • مباشر';
+      }
+    }
+  }
 }
 
 function updateNavUI(route) {
@@ -57,36 +84,17 @@ function renderCurrentRoute() {
 
   updateNavUI(currentRoute);
 
-  const actions = {
-    navigate,
-    reloadState,
-    closeModal
-  };
+  const actions = { navigate, reloadState, closeModal };
 
   switch (currentRoute) {
-    case 'home':
-      renderHomePage(container, appState, actions);
-      break;
-    case 'fx':
-      renderFxPage(container, appState, actions, currentSub || 'exchange');
-      break;
-    case 'egx':
-      renderEgxPage(container, appState, actions);
-      break;
-    case 'portfolio':
-      renderPortfolioPage(container, appState, actions);
-      break;
-    case 'alerts':
-      renderAlertsPage(container, appState, actions);
-      break;
-    case 'settings':
-      renderSettingsPage(container, appState, actions);
-      break;
-    default:
-      renderHomePage(container, appState, actions);
+    case 'home': renderHomePage(container, appState, actions); break;
+    case 'fx': renderFxPage(container, appState, actions, currentSub || 'exchange'); break;
+    case 'egx': renderEgxPage(container, appState, actions); break;
+    case 'portfolio': renderPortfolioPage(container, appState, actions); break;
+    case 'alerts': renderAlertsPage(container, appState, actions); break;
+    case 'settings': renderSettingsPage(container, appState, actions); break;
+    default: renderHomePage(container, appState, actions);
   }
-
-  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function navigate(target) {
@@ -99,6 +107,7 @@ function navigate(target) {
   } else {
     location.hash = nextHash;
   }
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 async function reloadState(shouldRender = true) {
@@ -107,17 +116,47 @@ async function reloadState(shouldRender = true) {
   else updateNavUI(currentRoute);
 }
 
+async function performLiveSync({ manual = false } = {}) {
+  if (isSyncing || !navigator.onLine) return;
+  isSyncing = true;
+  const refreshBtn = document.getElementById('btn-refresh-data');
+  if (refreshBtn) {
+    refreshBtn.classList.add('spinning');
+    refreshBtn.disabled = true;
+  }
+  setLiveStatus('syncing', 'تحديث...');
+
+  const [snapRes, fxRes] = await Promise.all([
+    syncLiveSnapshot({ triggerNotifications: true }),
+    appState?.indicators?.usd_egp ? refreshLiveFxRate(appState.indicators.usd_egp) : Promise.resolve({ ok: false })
+  ]);
+
+  await reloadState(true);
+
+  if (refreshBtn) {
+    refreshBtn.classList.remove('spinning');
+    refreshBtn.disabled = false;
+  }
+  isSyncing = false;
+
+  if (snapRes.ok || fxRes.ok) {
+    setLiveStatus('live', 'مباشر');
+    if (manual) {
+      const rate = fxRes.ok ? fxRes.rate : appState?.indicators?.usd_egp?.spotRef;
+      showToast(`تم تحديث البيانات المباشرة بنجاح (الدولار: ${rate ? rate.toFixed(2) : '—'} ج.م)`, 'success');
+    }
+  } else {
+    setLiveStatus('stale', 'محفوظ');
+    if (manual) showToast('تعذر الاتصال بالمصادر الحية حالياً. تُعرض آخر بيانات محفوظة.', 'warn', 4000);
+  }
+}
+
 function updateOnlineStatus() {
   const offline = !navigator.onLine;
   const banner = document.getElementById('offline-banner');
-  const sidePill = document.getElementById('connection-status-side');
   if (banner) banner.hidden = !offline;
-  if (sidePill) {
-    const dot = sidePill.querySelector('.status-dot');
-    const txt = sidePill.querySelector('span:last-child');
-    if (dot) dot.classList.toggle('offline', offline);
-    if (txt) txt.textContent = offline ? 'وضع بدون إنترنت' : 'يعمل محلياً';
-  }
+  if (offline) setLiveStatus('stale', 'بدون إنترنت');
+  else setLiveStatus('live', 'مباشر');
 }
 
 async function registerSW() {
@@ -131,20 +170,17 @@ async function registerSW() {
         }
       });
     } catch {
-      // ignore SW registration failure in restricted environments
+      // ignore in restricted environments
     }
   }
 }
 
 async function init() {
-  // Bind navigation buttons
   document.querySelectorAll('[data-route]').forEach((btn) => {
     btn.addEventListener('click', () => navigate(btn.dataset.route));
   });
 
   document.getElementById('btn-open-menu')?.addEventListener('click', () => navigate('settings'));
-
-  // Modal close handlers
   document.getElementById('modal-close')?.addEventListener('click', closeModal);
   document.getElementById('modal-backdrop')?.addEventListener('click', (e) => {
     if (e.target.id === 'modal-backdrop') closeModal();
@@ -153,41 +189,47 @@ async function init() {
     if (e.key === 'Escape') closeModal();
   });
 
-  // Live FX Refresh button
-  const refreshBtn = document.getElementById('btn-refresh-data');
-  refreshBtn?.addEventListener('click', async () => {
-    if (!appState) return;
-    refreshBtn.classList.add('spinning');
-    refreshBtn.disabled = true;
-    const res = await refreshLiveFxRate(appState.indicators.usd_egp);
-    refreshBtn.classList.remove('spinning');
-    refreshBtn.disabled = false;
-
-    if (res.ok) {
-      showToast(`تم تحديث السعر الفوري للدولار: ${res.rate.toFixed(2)} ج.م`, 'success');
-      await reloadState(true);
-    } else {
-      showToast(res.error, 'warn', 4000);
-    }
-  });
+  document.getElementById('btn-refresh-data')?.addEventListener('click', () => performLiveSync({ manual: true }));
 
   window.addEventListener('hashchange', () => {
     const parsed = parseHash();
     currentRoute = parsed.route;
     currentSub = parsed.sub;
     renderCurrentRoute();
+    window.scrollTo({ top: 0, behavior: 'instant' });
   });
 
-  window.addEventListener('online', updateOnlineStatus);
+  window.addEventListener('online', () => {
+    updateOnlineStatus();
+    performLiveSync({ manual: false });
+  });
   window.addEventListener('offline', updateOnlineStatus);
-  updateOnlineStatus();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && navigator.onLine) {
+      const last = appState?.liveMeta?.lastCheckedAt ? new Date(appState.liveMeta.lastCheckedAt).getTime() : 0;
+      if (Date.now() - last > AUTO_REFRESH_MS) performLiveSync({ manual: false });
+    }
+  });
 
   const initial = parseHash();
   currentRoute = initial.route;
   currentSub = initial.sub;
 
+  // Render immediately from local cache, then auto-sync live snapshot & live FX
   await reloadState(true);
+  updateOnlineStatus();
   registerSW();
+
+  if (navigator.onLine) {
+    performLiveSync({ manual: false });
+  }
+
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && navigator.onLine) {
+      performLiveSync({ manual: false });
+    }
+  }, AUTO_REFRESH_MS);
 }
 
 init();

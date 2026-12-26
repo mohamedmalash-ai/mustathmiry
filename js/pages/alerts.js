@@ -84,7 +84,7 @@ export function renderAlertsPage(container, state, actions) {
               <span class="text-sm">${escapeHtml(al.action || 'راقب التطورات التالية قبل اتخاذ أي قرار.')}</span>
             </div>
             <div class="row-between">
-              <span class="text-xs text-muted">المصدر: ${escapeHtml(al.source || 'تطبيق مستثمري')}</span>
+              <span class="text-xs text-muted">المصدر: ${escapeHtml(al.source || 'My Investment Advisor')}</span>
               <div class="row-wrap">
                 ${settings.telegramBotToken && settings.telegramChatId ? `<button class="btn btn-secondary btn-sm" data-tg-id="${escapeHtml(al.id)}" type="button">إرسال لـ Telegram</button>` : ''}
                 ${!al.read ? `<button class="btn btn-soft btn-sm" data-read-id="${escapeHtml(al.id)}" type="button">تمت القراءة</button>` : ''}
