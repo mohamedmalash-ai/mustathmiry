@@ -1,82 +1,78 @@
 {
   "app": "My Investment Advisor",
-  "generatedAt": "2026-12-28T15:21:45.612Z",
+  "generatedAt": "2026-12-29T01:25:21.083Z",
   "fx": {
     "source": "ExchangeRate-API (مباشر)",
     "sourceUrl": "https://open.er-api.com/v6/latest/USD",
-    "usdEgp": 53.8815,
+    "usdEgp": 53.8818,
     "crosses": {
-      "eurEgp": 57.64,
-      "gbpEgp": 68.9,
+      "eurEgp": 57.54,
+      "gbpEgp": 68.83,
       "sarEgp": 14.37,
       "aedEgp": 14.67
     },
-    "updatedAt": "2026-12-28T00:02:31.000Z",
-    "dailyChangePct": -0.11,
-    "weeklyChangePct": -0.55,
-    "monthlyChangePct": -1.61,
+    "updatedAt": "2026-12-29T00:02:31.000Z",
+    "dailyChangePct": -0.01,
+    "weeklyChangePct": -0.45,
+    "monthlyChangePct": -1.51,
     "history": [
       {
-        "label": "09-27",
-        "value": 51.83
+        "label": "09-28",
+        "value": 52.08
       },
       {
-        "label": "10-06",
-        "value": 52.25
+        "label": "10-07",
+        "value": 52.35
       },
       {
-        "label": "10-15",
-        "value": 53.4
+        "label": "10-18",
+        "value": 53.59
       },
       {
-        "label": "10-27",
-        "value": 56.23
+        "label": "10-28",
+        "value": 55.99
       },
       {
-        "label": "11-05",
-        "value": 54.7
+        "label": "11-06",
+        "value": 53.87
       },
       {
-        "label": "11-16",
-        "value": 53.47
+        "label": "11-17",
+        "value": 53.65
       },
       {
-        "label": "11-25",
-        "value": 54.19
+        "label": "11-26",
+        "value": 54.71
       },
       {
-        "label": "12-04",
-        "value": 53.78
+        "label": "12-07",
+        "value": 53.93
       },
       {
-        "label": "12-15",
-        "value": 54.19
-      },
-      {
-        "label": "12-24",
-        "value": 53.89
+        "label": "12-16",
+        "value": 54.21
       },
       {
         "label": "12-28",
-        "value": 53.83
+        "value": 53.88
       }
     ]
   },
   "global": {
     "dxy": {
-      "value": 106.4,
-      "changePct": 0.32,
-      "date": "2026-12-28"
+      "value": 106.37,
+      "changePct": 0.3,
+      "date": "2026-12-29"
     },
     "gold": {
-      "value": 3605.7,
-      "changePct": -1.12,
-      "date": "2026-12-28"
+      "value": 3620,
+      "changePct": -0.73,
+      "date": "2026-12-29"
     },
     "brent": {
-      "value": 87.56,
-      "changePct": -3.57,
-      "date": "2026-12-28"
+      "value": 88.78,
+      "changePct": -2.22,
+      "date": "2026-12-29"
     }
   },
   "egx30": {
@@ -879,15 +875,53 @@
   ],
   "news": [
     {
-      "id": "live_2KrYsdin2KzYuS",
-      "title": "تراجع سعر الدولار مقابل الجنيه فى البنوك اليوم الإثنين",
-      "date": "2026-12-28",
-      "publishedAt": "2026-12-28T12:11:00.000Z",
+      "id": "live_2KPYs9i52KfYsS",
+      "title": "أسعار الدولار تحت سقف الـ54 جنيها فى البنوك اليوم الثلاثاء",
+      "date": "2026-12-29",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
       "category": "cbe",
       "source": "اليوم السابع",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxQM0o5c0hpT1hsN3pOamIxSUFHM056ZTcxYllNR09wc0hVRTZ5RXNyRXFYaktuOWdDT21jNHRuWnE5VDNjYm40TkM5WDJDSXVNSjZCV2lXYTdUc0JRT28zejNNUGN1ZnlqM3RWWWYxMjJEQjE4VmFwQ0VSZFNLZEM5NHJOcGN6TW5fZzhKT3YtVFZFMnJQSHREWU16bUVQNUhZRE1uVE1acDZ3Tms2MTNLZnpCV0RRZkl2T0tOOTJ2Z1JiNmpYUzA1blY3dnNyS19uN19BcGFiNkxIeXRSYm1oMUJpa0RjeVZZV0h5WGtNT3lRNGZfbnJaS1dHMGdpZnlJS0J1OHNyUXRRR0UzYThYT2NVeThFdF9vampKZzlTNTd1MnBoTnMycllXTnlVaFdoVzB5b1BaTHhjaGw0cVRQZXFwTVVGQ2xQQ3NETkZ5c0hOTVdZT0c0VldYYWhzSUNPRmhSS2phMFNGTmlIWGNNeGJOTTBsa09kSVNwejJ3b2w2eThFVW54ZHFVNFJDR2RBNzRJOEdPaDZYdEZjYUFGUTBaLVVad1Vxai0zZTJFdHZkUllQT1ViTmdRVzhBS0hnMk40UmVpRWtBM1pZUXdPZGxRaDAxUdIB0ANBVV95cUxNUVJ3QWhvR1hEdF90c2tnUnpBeFBqdHU2UEdfUXdxUVBtSkhjNWxlNWdLbHVJdG1kR1A2V2l6VnRkU0lKMjZXR0tKUEhnWHp5MjdENXd6TkNBWmRDb0NFbEwyV1E2VTFOdUY5UnBELXZFOExBZGk1Vll0c1NrRG04RlVwMWxlUTBSLTBkWmlkM0V0OTJBaHlaNFBNVjFjNFFkVzZpMVJRb1V4Wm5rTmd3X0haczBHM3BlQ2lQbE0tWmMtUnNDaTY3Q0hoajJzWlBZMkVRNHhkdGVGN2RMVGoxUVMtcmdDcmZVSWFPLW5FZzBQSnNvZWJkRktfcDlBemg5MFdoeWN0SkpkRUhNLXlXbElhcnB4a1hNb3N6SnljUFNud1ltdzVwa1FGQkJaZlBEZmJLbVNHNmVMS05EWEM2NU1Ra2pBUGNHMDlOQm9rLVdXSW9kdGEzaldzRWQ5TFFYamd4SDNmZWlwMTJfbkFEdU1rOHhhdndnb05ONWFpVGJsMDR3b1lvRWZUTU14OEJlTUlSX1E4RHFsSk5laVI0ZWk1T0MzRFhfYnozMUpzME9oWEl3QWJJd19WNmVEVWF5eXkyaldhVEd0Tm9aWjlUMQ?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxQaGhrOUU0a2hkc2Y2cUpKOVpOUTNXNHV5c2NZR3pwVkFQc3JhM05lOGIzOFNnQnM0eUJlelFoV2RDZ1duZk5YZUlWckdsYndZTXhsZkNIaVZ3NllXT1pUd0doU3FodlRKMERzWWFNSVFrMW1HMm1uRHUwSVJ0OFk5QUNHaGU1SGtxNm45cTU0TzBDbVg4RDRHcE1CZlZSdWFhT3laZEtweWxBLW9IT2N4NVFjc21URnMzZ1h4dUgwM3lvWjE2ZFZMamdhYUswaWRaamtwdWZQM3htYjR4Wlp6ckxwa09QUnVVdk9yWHJKbko2V294NGxzN1VOY2ZpUU9uTGZIVktGSUw0b01CMW8tQ0Q4ZnIwcUxEVjV3Z1hmMXdxaWN3aGZMQjBWNmN6WWFSVG8tbG5Rd3ZwUWpQRlhKcnIzakJQMUdhSjl6b3ROTThMMGZXeFZyVHY4Q3BJOHFxcWRmRk9tLTlWbnI0Vkl5UFFsLUN3MUZJV0NWNDVOazRiU3JWS2ZQTTNTcEVZSlNQVDRDTGlVSFhia3VKcGpaaEIwb2xVWDI2TF9BRm9mS0J2TFBFR3VtdC1XcWxuNFpHY0NVN2JpY21nY1I5YUJWQllqMHlReThab0oxQngyWkxuUdIB3ANBVV95cUxNOTg2dHZSVWsyRVU2VWNNZHE2TlJFWlRyWDVlQy1qN0E0Ul85WkYyZnVoUzRCZHF1OFAzZGUxV3NTdWNJT2NLRFVaMk14YVlKRF83bnZqUjU0TmV1MXFrR24tTjg5Y1ZZWTd5Q3ZfMzI3eUxid29yRGRyT2RGQ0FyQUZXQTlKclY4Qm43bmYzUnZ0SUJLWVFlNFZCY21pbzR5QmZlekRSYWlrelRXdWtTbFkxcjliTC1KbEp0VmdMUzFwcnBLVklrVWY4WUo1SmM1V1pSdTBGRnVwUERxMlgxWVR3QjJXdE95WWczVVdSUXptYUN1Uk5lRUp0SUxhbE9EWkZpQnlBZW40UVo5ZHhQLTRvNV9VMktWbTAtUzRfeXljTVJHSTNIaWFEbTdwMnFjdGYySzFIMzFmSk1FUnd1aVFvYTcwcHZGZU1mR214NzY0WEp3YTRfOUs0N1dtZ2JmSGlyNUF3R2tBemQ1WjNBVEZkc3RXQjVSN01vMDE2VUNndGpiVGthbDJoQy1QckhyX3V5YkNqSVFVdDlWU0Nsemp5V04yZHVHRzJNV1g2SHJvUk9OYjlDZ2NDMnVFSmQyRmZRcDRyODVJN044Um1LVWxGUWpsYTFUNkY4eQ?oc=5",
       "dataType": "market",
-      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-28. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-29. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2KrYsdin2KzYuS",
+      "title": "تراجع أسبوعي.. سعر الدولار اليوم الإثنين 28-12-2026 في البنوك",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T20:51:00.000Z",
+      "category": "cbe",
+      "source": "المصري اليوم",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9KYUV1ZlBkQzdMTDdGZDFObVczaVlmMXg0YmxTc2RXSG15TkcxejlWbmhiR3NXNmhGUG1lbVVwYVJQUHNiUFB6aWozSnMxSmduSGVVYjRBRzRHb0hsM0lR?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «المصري اليوم» بتاريخ 2026-12-28. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2KLYrtixINiq2K",
+      "title": "آخر تحديث لـ سعر صرف الدولار اليوم الاثنين 28 ديسمبر 2026 مقابل الجنيه المصري داخل البنوك",
+      "date": "2026-12-28",
+      "publishedAt": "2026-12-28T17:19:00.000Z",
+      "category": "cbe",
+      "source": "المصري اليوم",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5kMDRHOS1od19xdzh5RWdmaFRJOVhPZ3NoZ2d5REJUWGhUTDVQWHR4ODZRb0VLcWxrcEVjZFZmRHVKdzRFT1VORFRGY2h4MjhlU09VQXJwc3MxMDJZSUxN?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «المصري اليوم» بتاريخ 2026-12-28. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
       "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
       "egpImpact": "محايد",
       "impactStrength": "متوسط",
@@ -914,25 +948,6 @@
       "probability": "خبر إخباري حيّ",
       "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
       "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2KPYs9i52KfYsS",
-      "title": "أسعار العملات أمام الجنيه في البنك المركزي اليوم الإثنين 28-12-2026",
-      "date": "2026-12-28",
-      "publishedAt": "2026-12-28T11:00:16.000Z",
-      "category": "cbe",
-      "source": "جريدة المال",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxObVJ0Q2l1QkNHU1BpeEFNV3I0N01jME05VTRER2RVMkVrWkFPakhRM2JTeTZ0QTI2MkFlNG9OM3REbi1mcVdrbTJOc3lQWU9PNVdWS3BMaDZHajZET0t3ZkNOS2J4dWc5WkhsU1VfRU04c3liT2RRdEZNbmxGN0RnTml1ejBiNHBEWFdLOXFUeW9QT2t0cE0ybDR0MzJaSklIdGdFX3Z2MzJJdFJnUUVYbkQ1MmxjYnpHems3LVFJWHhOQjVNR004dGlnem5NSFhGMTc5a0ZOYlZteFVaX0RGRWRZbTN4OHJITUJMaDBXZW5xaXc2T056ZzE2MElaNHdIZ0RVWWpHX0pGeUt1eDByUUwycGs2aG1ramlJZ3ZJTU9DY3UwMjFHdlZaYk5ubzg2WDh1X3RtZkhNYmhjX1RWeWFqMW5lQnFGX0gxQnBlbXVmelMtRHZsMGxpOXJqN2x2M2RGM2trUGNkUUJtTWc?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «جريدة المال» بتاريخ 2026-12-28. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "قرارات البنك المركزي تؤثر مباشرة على عوائد الجنيه وأذون الخزانة وتوقعات سعر الصرف.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "قارن عائد الأذون بعد الضريبة بتوقعات الدولار قبل أي تحويل.",
-      "importance": "مهم",
       "isLiveNews": true
     },
     {
@@ -1009,25 +1024,6 @@
       "probability": "خبر إخباري حيّ",
       "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
       "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2KLYrtixINiq2K",
-      "title": "آخر تحديث للعملة الأمريكية.. سعر الدولار اليوم الإثنين 28-12-2026 في البنوك",
-      "date": "2026-12-28",
-      "publishedAt": "2026-12-28T02:51:00.000Z",
-      "category": "fed",
-      "source": "المصري اليوم",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xdDBFdy1NWnlxRDRranJwR1V2MEtIYXYwYUlWM0VEaHlOMUQ4U0xTck5XdWc5ZGNTTGxmTmNRZy0tUFNmMm9Odm1zZm9RQnlaNDZPV3Y2dE5RZGVHZlhj?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «المصري اليوم» بتاريخ 2026-12-28. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "تحرك الفائدة الأمريكية يؤثر فوراً على قوة الدولار عالمياً والأموال الساخنة.",
-      "egpImpact": "إيجابي",
-      "impactStrength": "قوي",
-      "timeframe": "أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "حافظ على توازن بين الجنيه والدولار في محفظتك.",
-      "importance": "عاجل",
       "isLiveNews": true
     }
   ],
