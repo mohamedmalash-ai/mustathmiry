@@ -1,6 +1,6 @@
 {
   "app": "My Investment Advisor",
-  "generatedAt": "2026-12-31T04:42:23.575Z",
+  "generatedAt": "2026-12-31T13:46:47.261Z",
   "fx": {
     "source": "ExchangeRate-API (مباشر)",
     "sourceUrl": "https://open.er-api.com/v6/latest/USD",
@@ -12,9 +12,9 @@
       "aedEgp": 14.55
     },
     "updatedAt": "2026-12-31T00:02:31.000Z",
-    "dailyChangePct": -0.8,
-    "weeklyChangePct": -0.84,
-    "monthlyChangePct": -1.88,
+    "dailyChangePct": -1.04,
+    "weeklyChangePct": -1.08,
+    "monthlyChangePct": -2.12,
     "history": [
       {
         "label": "09-29",
@@ -58,32 +58,32 @@
       },
       {
         "label": "12-31",
-        "value": 53.33
+        "value": 53.2
       }
     ]
   },
   "global": {
     "dxy": {
-      "value": 107,
-      "changePct": 0,
+      "value": 107.17,
+      "changePct": 0.16,
       "date": "2026-12-31"
     },
     "gold": {
-      "value": 3587.8,
-      "changePct": 1.53,
+      "value": 3564,
+      "changePct": 0.86,
       "date": "2026-12-31"
     },
     "brent": {
-      "value": 87.32,
-      "changePct": 0.33,
+      "value": 89.03,
+      "changePct": 2.3,
       "date": "2026-12-31"
     }
   },
   "egx30": {
-    "value": 51034.9,
-    "changePct": 0.43,
-    "volume": null,
-    "date": "2026-12-30"
+    "value": 51328.8,
+    "changePct": 0.58,
+    "volume": 122481000,
+    "date": "2026-12-31"
   },
   "stocks": [
     {
@@ -91,11 +91,11 @@
       "ticker": "COMI",
       "name": "البنك التجاري الدولي – مصر (CIB)",
       "sector": "البنوك",
-      "price": 128,
-      "changePct": 1.19,
-      "priceDate": "2026-12-29",
-      "volume": 2190157,
-      "marketCapB": 435.86,
+      "price": 127.21,
+      "changePct": -0.62,
+      "priceDate": "2026-12-30",
+      "volume": 761680,
+      "marketCapB": 433.17,
       "pe": 7.08,
       "forwardPe": 5.52,
       "eps": null,
@@ -103,10 +103,10 @@
       "dividendYieldPct": 4.74,
       "week52Low": 98.3,
       "week52High": 145.01,
-      "rsi": 55,
+      "rsi": 52.4,
       "macdSignal": "إيجابي",
-      "sma20": 126.21,
-      "sma50": 125.76,
+      "sma20": 126.27,
+      "sma50": 125.79,
       "maTrend": "صاعد",
       "support": 122.1,
       "resistance": 129.97,
@@ -123,10 +123,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/COMI.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 122.65
-        },
         {
           "label": "12-17",
           "value": 126.47
@@ -162,6 +158,10 @@
         {
           "label": "12-29",
           "value": 128
+        },
+        {
+          "label": "12-30",
+          "value": 127.21
         }
       ]
     },
@@ -170,23 +170,23 @@
       "ticker": "FWRY",
       "name": "فوري لتكنولوجيا البنوك والمدفوعات الإلكترونية",
       "sector": "التكنولوجيا المالية",
-      "price": 17.87,
-      "changePct": 0.39,
-      "priceDate": "2026-12-29",
-      "volume": 1824604,
+      "price": 18.09,
+      "changePct": 1.23,
+      "priceDate": "2026-12-30",
+      "volume": 4032868,
       "marketCapB": 60.67,
-      "pe": 19.22,
+      "pe": 19.45,
       "forwardPe": null,
       "eps": 0.93,
       "dividendPerShare": 0,
       "dividendYieldPct": 0,
       "week52Low": 14.92,
       "week52High": 21.66,
-      "rsi": 51,
-      "macdSignal": "سلبي",
-      "sma20": 17.95,
-      "sma50": 17.58,
-      "maTrend": "محايد",
+      "rsi": 54.2,
+      "macdSignal": "إيجابي",
+      "sma20": 17.97,
+      "sma50": 17.57,
+      "maTrend": "صاعد",
       "support": 17.04,
       "resistance": 18.94,
       "targetPrice": 27.18,
@@ -202,10 +202,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/FWRY.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 17.06
-        },
         {
           "label": "12-17",
           "value": 17.9
@@ -241,6 +237,10 @@
         {
           "label": "12-29",
           "value": 17.87
+        },
+        {
+          "label": "12-30",
+          "value": 18.09
         }
       ]
     },
@@ -249,10 +249,10 @@
       "ticker": "TMGH",
       "name": "مجموعة طلعت مصطفى القابضة",
       "sector": "العقارات",
-      "price": 85.51,
-      "changePct": -0.13,
-      "priceDate": "2026-12-29",
-      "volume": 1707904,
+      "price": 86.4,
+      "changePct": 1.04,
+      "priceDate": "2026-12-30",
+      "volume": 2242344,
       "marketCapB": 173.8,
       "pe": null,
       "forwardPe": null,
@@ -261,11 +261,11 @@
       "dividendYieldPct": null,
       "week52Low": 73.73,
       "week52High": 103.87,
-      "rsi": 52,
-      "macdSignal": "سلبي",
-      "sma20": 85.92,
-      "sma50": 83.81,
-      "maTrend": "محايد",
+      "rsi": 54.8,
+      "macdSignal": "إيجابي",
+      "sma20": 85.96,
+      "sma50": 83.84,
+      "maTrend": "صاعد",
       "support": 81.25,
       "resistance": 91.54,
       "targetPrice": null,
@@ -281,10 +281,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/TMGH.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 81.25
-        },
         {
           "label": "12-17",
           "value": 83.8
@@ -320,6 +316,10 @@
         {
           "label": "12-29",
           "value": 85.51
+        },
+        {
+          "label": "12-30",
+          "value": 86.4
         }
       ]
     },
@@ -328,10 +328,10 @@
       "ticker": "ABUK",
       "name": "أبو قير للأسمدة والصناعات الكيماوية",
       "sector": "الموارد الأساسية",
-      "price": 69.9,
-      "changePct": 0.13,
-      "priceDate": "2026-12-29",
-      "volume": 269852,
+      "price": 70.56,
+      "changePct": 0.94,
+      "priceDate": "2026-12-30",
+      "volume": 330311,
       "marketCapB": 87.44,
       "pe": null,
       "forwardPe": null,
@@ -340,13 +340,13 @@
       "dividendYieldPct": null,
       "week52Low": 48.9,
       "week52High": 96.29,
-      "rsi": 44.4,
+      "rsi": 47.3,
       "macdSignal": "إيجابي",
       "sma20": 69.33,
-      "sma50": 75.88,
+      "sma50": 75.42,
       "maTrend": "محايد",
       "support": 66.87,
-      "resistance": 84.6,
+      "resistance": 72.7,
       "targetPrice": null,
       "disclosureNote": "بيانات السعر والحجم والمؤشرات الفنية محدثة تلقائياً؛ حساسة لأسعار الأسمدة والغاز عالمياً.",
       "risks": "تقلبات أسعار اليوريا العالمية وتكلفة وإمدادات الغاز.",
@@ -360,10 +360,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/ABUK.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 68.01
-        },
         {
           "label": "12-17",
           "value": 68.9
@@ -399,6 +395,10 @@
         {
           "label": "12-29",
           "value": 69.9
+        },
+        {
+          "label": "12-30",
+          "value": 70.56
         }
       ]
     },
@@ -407,10 +407,10 @@
       "ticker": "ETEL",
       "name": "المصرية للاتصالات (WE)",
       "sector": "الاتصالات",
-      "price": 144.02,
-      "changePct": 0.36,
-      "priceDate": "2026-12-29",
-      "volume": 840665,
+      "price": 147.99,
+      "changePct": 2.76,
+      "priceDate": "2026-12-30",
+      "volume": 924262,
       "marketCapB": null,
       "pe": null,
       "forwardPe": null,
@@ -419,13 +419,13 @@
       "dividendYieldPct": null,
       "week52Low": 63.02,
       "week52High": 156,
-      "rsi": 59.8,
+      "rsi": 65.6,
       "macdSignal": "إيجابي",
-      "sma20": 138.89,
-      "sma50": 134.99,
+      "sma20": 139.66,
+      "sma50": 135.11,
       "maTrend": "صاعد",
       "support": 129.03,
-      "resistance": 147.45,
+      "resistance": 147.99,
       "targetPrice": null,
       "disclosureNote": "متابعة حية للأسعار والتداول والمؤشرات الفنية من البورصة المصرية.",
       "risks": "التزامات النفقات الرأسمالية وأعباء التمويل.",
@@ -439,10 +439,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/ETEL.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 137.5
-        },
         {
           "label": "12-17",
           "value": 143
@@ -478,6 +474,10 @@
         {
           "label": "12-29",
           "value": 144.02
+        },
+        {
+          "label": "12-30",
+          "value": 147.99
         }
       ]
     },
@@ -486,10 +486,10 @@
       "ticker": "SWDY",
       "name": "السويدي إليكتريك",
       "sector": "الصناعة والطاقة",
-      "price": 110.5,
-      "changePct": 0.12,
-      "priceDate": "2026-12-29",
-      "volume": 182677,
+      "price": 110.93,
+      "changePct": 0.39,
+      "priceDate": "2026-12-30",
+      "volume": 56996,
       "marketCapB": null,
       "pe": null,
       "forwardPe": null,
@@ -498,13 +498,13 @@
       "dividendYieldPct": null,
       "week52Low": 62.03,
       "week52High": 139.7,
-      "rsi": 44.4,
-      "macdSignal": "سلبي",
-      "sma20": 112.36,
+      "rsi": 45.8,
+      "macdSignal": "محايد",
+      "sma20": 111.94,
       "sma50": 113.68,
       "maTrend": "هابط",
       "support": 106.5,
-      "resistance": 120.2,
+      "resistance": 119.5,
       "targetPrice": null,
       "disclosureNote": "متابعة حية للأسعار والتداول والمؤشرات الفنية من البورصة المصرية.",
       "risks": "تقلبات أسعار النحاس والألومنيوم وعقود المشروعات الخارجية.",
@@ -518,10 +518,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/SWDY.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 109
-        },
         {
           "label": "12-17",
           "value": 111
@@ -557,6 +553,10 @@
         {
           "label": "12-29",
           "value": 110.5
+        },
+        {
+          "label": "12-30",
+          "value": 110.93
         }
       ]
     },
@@ -565,10 +565,10 @@
       "ticker": "HRHO",
       "name": "مجموعة إي إف جي القابضة (EFG)",
       "sector": "الخدمات المالية غير المصرفية",
-      "price": 24.6,
-      "changePct": -0.69,
-      "priceDate": "2026-12-29",
-      "volume": 6816954,
+      "price": 24.9,
+      "changePct": 1.22,
+      "priceDate": "2026-12-30",
+      "volume": 1642629,
       "marketCapB": null,
       "pe": null,
       "forwardPe": null,
@@ -577,9 +577,9 @@
       "dividendYieldPct": null,
       "week52Low": 21.87,
       "week52High": 31.5,
-      "rsi": 43.1,
+      "rsi": 46.4,
       "macdSignal": "سلبي",
-      "sma20": 25.57,
+      "sma20": 25.49,
       "sma50": 25.07,
       "maTrend": "محايد",
       "support": 24.25,
@@ -597,10 +597,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/HRHO.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 24.63
-        },
         {
           "label": "12-17",
           "value": 24.88
@@ -636,6 +632,10 @@
         {
           "label": "12-29",
           "value": 24.6
+        },
+        {
+          "label": "12-30",
+          "value": 24.9
         }
       ]
     },
@@ -645,9 +645,9 @@
       "name": "الشرقية للدخان (إيسترن كومباني)",
       "sector": "الأغذية والمشروبات والتبغ",
       "price": 32.36,
-      "changePct": -0.15,
-      "priceDate": "2026-12-29",
-      "volume": 437023,
+      "changePct": 0,
+      "priceDate": "2026-12-30",
+      "volume": 359878,
       "marketCapB": null,
       "pe": null,
       "forwardPe": null,
@@ -658,8 +658,8 @@
       "week52High": 42.8,
       "rsi": 41.7,
       "macdSignal": "سلبي",
-      "sma20": 33.39,
-      "sma50": 32.94,
+      "sma20": 33.33,
+      "sma50": 33.01,
       "maTrend": "محايد",
       "support": 32.02,
       "resistance": 34.5,
@@ -676,10 +676,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/EAST.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 33.43
-        },
         {
           "label": "12-17",
           "value": 33.11
@@ -715,6 +711,10 @@
         {
           "label": "12-29",
           "value": 32.36
+        },
+        {
+          "label": "12-30",
+          "value": 32.36
         }
       ]
     },
@@ -723,10 +723,10 @@
       "ticker": "ADIB",
       "name": "مصرف أبو ظبي الإسلامي – مصر",
       "sector": "البنوك",
-      "price": 45.65,
-      "changePct": 0.2,
-      "priceDate": "2026-12-29",
-      "volume": 373956,
+      "price": 45.7,
+      "changePct": 0.11,
+      "priceDate": "2026-12-30",
+      "volume": 301231,
       "marketCapB": null,
       "pe": null,
       "forwardPe": null,
@@ -735,13 +735,13 @@
       "dividendYieldPct": null,
       "week52Low": 27.95,
       "week52High": 55.65,
-      "rsi": 44.7,
+      "rsi": 45.1,
       "macdSignal": "محايد",
-      "sma20": 46.21,
-      "sma50": 46.79,
+      "sma20": 46.11,
+      "sma50": 46.8,
       "maTrend": "هابط",
       "support": 44.26,
-      "resistance": 48.8,
+      "resistance": 48.6,
       "targetPrice": null,
       "disclosureNote": "متابعة حية للأسعار والتداول والمؤشرات الفنية من البورصة المصرية.",
       "risks": "حساسية قطاع البنوك لقرارات الفائدة والتضخم.",
@@ -755,10 +755,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/ADIB.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 44.32
-        },
         {
           "label": "12-17",
           "value": 46.25
@@ -794,6 +790,10 @@
         {
           "label": "12-29",
           "value": 45.65
+        },
+        {
+          "label": "12-30",
+          "value": 45.7
         }
       ]
     },
@@ -802,10 +802,10 @@
       "ticker": "AMOC",
       "name": "الإسكندرية للزيوت المعدنية (أموك)",
       "sector": "الطاقة والبتروكيماويات",
-      "price": 11.22,
-      "changePct": 0.09,
-      "priceDate": "2026-12-29",
-      "volume": 1435677,
+      "price": 11.25,
+      "changePct": 0.27,
+      "priceDate": "2026-12-30",
+      "volume": 1976878,
       "marketCapB": null,
       "pe": null,
       "forwardPe": null,
@@ -814,13 +814,13 @@
       "dividendYieldPct": null,
       "week52Low": 6.79,
       "week52High": 15.15,
-      "rsi": 43.5,
+      "rsi": 44.3,
       "macdSignal": "إيجابي",
-      "sma20": 11.2,
-      "sma50": 12.3,
+      "sma20": 11.15,
+      "sma50": 12.25,
       "maTrend": "محايد",
       "support": 10.48,
-      "resistance": 12.53,
+      "resistance": 12.29,
       "targetPrice": null,
       "disclosureNote": "متابعة حية للأسعار والتداول والمؤشرات الفنية من البورصة المصرية.",
       "risks": "ارتباط هوامش الربحية بأسعار خام برنت والمشتقات النفطية.",
@@ -834,10 +834,6 @@
       "sourceUrl": "https://finance.yahoo.com/quote/AMOC.CA",
       "dataType": "market",
       "recentCloses": [
-        {
-          "label": "12-16",
-          "value": 10.51
-        },
         {
           "label": "12-17",
           "value": 10.5
@@ -873,11 +869,129 @@
         {
           "label": "12-29",
           "value": 11.22
+        },
+        {
+          "label": "12-30",
+          "value": 11.25
         }
       ]
     }
   ],
   "news": [
+    {
+      "id": "live_2KrYsdin2KzYuS",
+      "title": "تراجع سعر اليورو اليوم الخميس 31 ديسمبر في البنوك",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T09:57:00.000Z",
+      "category": "cbe",
+      "source": "بوابة الأهرام",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBhZ2FfRnBPMTRhMUZxZVR0QkU1dG5QT3dkc0ZDMGN6eXMyejY2bUJKcGlDcXR3ZnQ2aVJJaHZVVkJvTDlMU3JVdmswa04zV0RoalBMVXRR?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «بوابة الأهرام» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2LPYudixINin2Y",
+      "title": "سعر الدولار اليوم في مصر الخميس 31 ديسمبر 2026.. تراجع أمام الجنيه",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T09:12:19.000Z",
+      "category": "cbe",
+      "source": "صحيفة الخليج",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimAVBVV95cUxQTGNUOHpibUpoM3BsajFEb3gzY2tpUXRqcUhVSHBSNmdSNTV0Slk0X0RtRXZrbE1QTHJ6ZmdMY09fX3dDYkF6VE9sd2hYc3N0OTNwQmRfYmFXR2twcW1DTVNHRHVNZ2MxT1l5bDNpT2luUkhyWjZiMzZINms5OEFXMF84eWFaSFotSWVQN0Z6b0l3OEt6d3NuUE1JYnZEMEtiRkpOS1J3MWYwVHJrU0tGNG5qOHRobVpETWlDcTc3M1ltZXVtSGp3RjlBMGpQZVVXbkk4eHVSSENwN2xNa0UwdWFWdUNUOWxLUHJFTGNwbGc1NEp5LVdqZmRIdzlSQ09LVkg1WFJaQUFTb0FlM2R0OU5GN2hFWTI4REJUOTJEa1hzN3VVVVJ0ekRTeVl6NWptdDByVWd3YXFJRzdfeTR1R2xZOGFwbEYyQ2FfTUpUd19ZSEVRcWtjTWVPWUJJNndHdzJmcVFrSE5oamdicWxVdmlrWm5mRjFUSHVJVmR5d1YzYnNfZWZPSjJMS2hmbWFaODdicFVNZW00UWd3RDJLcnZsMmdISV90S3dOdk05NkxaaWV3bnhJZnNOaGVSVlVRSzBCT1MzbklhU3YtVThySEZYQVlnSVV0bTA4V2REUWZFaFF4bm9HeVVsWS12NHlNeEhieGltZWhES1lhaWZJaHQ4TnFVTEVTU1pBTzE1dzF1RGpmVW1oWDNObmIwYU9tdXVmanF4TWdVczBUSlRzWDNCaFVqdlpCMWxTMlZhdGZpcE9MaG1Ib0JXc1JVaVZNLUxzeWVPMkIzMlZfUms1Y1oxMkdxOUxXU3hpNHVCV2tTdEtzai04UDRpYVRNemw4OFI3cHJuWEtVa2NDMjM3TEt6Q0cxYTg1?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «صحيفة الخليج» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2LPYudixINin2Y",
+      "title": "سعر الدولار في مصر يعود للارتفاع رغم التدفقات القياسية للأموال الساخنة",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T09:07:00.000Z",
+      "category": "cbe",
+      "source": "العربية",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gRBVV95cUxPbVpTNTA3N2MzbzRlMTJZeUhRc2hBQVhndmttVEgzMzF3cHN4aUZHSjh0dUdmZjFTYXgwcGdsbmtJWFdZVm5UVE9nblFLUkpTNUFFblI3MkNuc0V4VUhYNEFfT3p3NjhXdm1sajdpSEtFMWRHVmVnWWtWQ2M5YWZQQWo2UzU5Um4xLTdrVk81UmI0VHB4N0V4Mm8tTzhYTHE0SkExYmdUSF9qZFY2Uldwb1VETDg1RXpqYkpXVDFod29IV0lBeVZ6WDVMaDAtMVNjS1hRN2R3XzRMQTlPTHdOR0RGVmpWUUFYRDBQN2dfbEIxbHpGa2FyWUN3TE5HalZkak9RWlYyV1dCUUo1bU9zbkN0STA5cm52RXN4c3RsU1F5NjZyUDlyRFFuUWhMT3M0d25hNnBIYVNTdmtCNVJYa1I2ZHNoZ08xdHRrVW9yOTI3TVVPU2xfTkVBLTlCQzZoUFVrLWl0RFpQODRpR3d5OUZzQ3VudjFTbUI0dWZLanIzZGxZUjh2YnV6M2R5Z0Zfa2VwY0xuTXdFVkhndm5ZX050cEQ1UjNsVWdnNEZ4Z0FRNWtDeG13UW1la3Nfam41NFJraU9CUEJUNG54ZEZMNF9QMzVLZHA0bnRlOVdDbmkxdHN6dlNiYk81T3MwaUx3a2Jld2tNMkRPTzdtLUYydXRrUjZpUXI5N3loSFYtYnIxYzRWRXRJZ3hvZl82VlFWV185OVZVOEZSMkxOd0tadTZGbDhMTGZwOHZXelI5UFFjeXRIWkpFVFlkTExFX1l5SEpoZThn0gHbBEFVX3lxTE9GazJZaXJrQ1k1ZlAzOGVXZzR4anN3MkVDN1lqQkN4TUdmak5tUjNneFlTd2JqX241bS1JODVLczZpUWJXSXVyU1h6YWZSTVBzZXQxZ0JpRlNpdVhEeDc1aTZpZ3paNlB4VGQtSXdZbUJIOExLR29WRFRfZnpVSkJiMkdDTFVGRmJaU2VKYWlaMF9iNnpIX1BINm8yVWN5c2p2a0l4THhVREZFbFY3clBMNUw0NGs0cnlMb1dGRURaUnpsLVRuOXJaUzVpTmpESktCeDBIOEFhLTJ0dGhGUTlucXFzNUZWQms5NjJpd1RFU2l4V00weFhFV3ozbGg1eC1MeXcyX0pVUm04MVd4X2FtVm5CZTlEeTc0THFBM1Ryck9hbTctUjc2N1ppVXlFbUJGT29YdE1KLW5ZOE1rWW9yRTFJYTVRQUd2VHZJR1I2UEJyNXpadTltRkFyN1pkRVFOZXB6aGl4RUdxU3hhc0d1Ukk5eVZZMmhmZzM2NC1ZTU1Xd252N09aN0ZWUi1HclNMM0p1SDZrY3NZZmtJUEt1akhOOVlkcU1ZcTlhNG1fcjRyZjB6cTk2Rm1IY0Z0SkZHTV9ZejJxZWpUb095bm05TlVRazFZeFRuYXZ5VDliSjhhQWtSX3lFc2t2eGN0UEpsTXZCYm9YXzliUTBCM3ozaVU3YlVJcGVrOHd0RkVwc0s0WkZEXzZiSXQwRzNLOEZxSnYxVmRaVFE5LVA5cXk3QTIxdk5QT0JiOG5LNm9nMjBNMy1nODl0VXZrOG1sd2V2X250M2FzYUg1dw?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «العربية» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2LPYudixINin2Y",
+      "title": "سعر الدولار اليوم الخميس 31/12/2026 أمام الجنيه المصرى بالبنوك الرئيسية",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T08:02:00.000Z",
+      "category": "cbe",
+      "source": "اليوم السابع",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMimgNBVV95cUxOMVVTb2g3V3Q1UjlxRlYzTGgtUmw1Wk5Ld2dndlVsTTZxMUsyV2pCbVJXYlFET3RjOHJDRDBoQ3QwRUdUc2E3djctM1BEa25xYlJKbjBwdTljeWNXLWdLbGdKVnMwNG5CSW1KQXJQZzlFZkJqaVlsSDlRU2hwN1piYWUzRzYzU0ZmbFkxZmZwZjBpQjl6VHYxR1NmRC12MkhxSnlvTm1SNnMzZk5QY21ha1NOc2p4NHk1UDA5bDN5QjBCTWF3VWZ4MjRxeFdHNXhtN0lvSDZ0X3dTTk54NEdHNmVPTXpEQTl2M2NsaEh2T0F4THhqNTBGVmx1ZGhwWmVXSG5BampWX1lQV3gyN0E5b3RqRTBsTTJMZG9XZVRNdWxIMjBvVEZ6aE1saDVZT1NUSk9ZbnhzdUl0b3puNTFONDA4MFFfZ0o2Sk5jbkdhcDhYWDZReFVxUFFFYnBySmk4UThBWWw5WTY1Z0d4WlItR2s3U3k3ZFBNN2VJOUtVX3I5bFg5VXAwR3NGZHRFdHdkN0hzb3h6YjkwZ9IBlANBVV95cUxQTzNzVlVFUTE4bGdtM1RPRXJwOU9rNGdHZnlFckljQk9RcF9QVWg2bkRlSXotamk3ZE9TczlVdS1UbkVnOUxkNjZqS2ZsZWR1cjEtNHVCZlBPVGRYa1lqZVhqWkFadzZHQVZmR2FUWk9MLVgxMmtrQ3RUSUFEUDc2bnNwNXhIU3ZMd2JHZG1Xa3FfOFlLNGNxU2FhakNON05oU1kzS1YzYmdadFVGckpwZjRDN2M0ZzF6Vk5MVWt6MmhBUFkzRzZtV2k1ME1wNWU3NnVZVGRLT3pETkJfdUU1Rmhlell2QU5UZnRZMGZfTkdXSlBPVVRlbEVWZ2s2bFQ1clJScDFQbno1TFAxM0h2UXpWS3N3SjlWbGhpc29TRDEyd1JJdzdOS1paUHlaT3Qxc2lfaVVzeWNSVC03eGZjWEM4S0xMSXdndDZNUm9QQndBRGgyTnVHajJ3SlNQczJWNzJfaEhaaHpfblU3c3l1RUhzcEVmdjFsWDFUSFplbWQyaEViNThVR0phLUdraUZyLTdTbg?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2LPYudixINin2Y",
+      "title": "سعر الدولار في مصر اليوم الخميس 31/12/2026",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T06:55:51.000Z",
+      "category": "cbe",
+      "source": "جريدة البورصة",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBPNDNFaVYzRUphOXV3c0Zld0dZVjhjVmc4VnpUYkdoNlB5a2Z5bTl4dzBDS3lEd3VVSmR0ai04U3dEenVEd05VbklmS0ZRMFZycVhwNFZR?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «جريدة البورصة» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2KrYudix2YEg2L",
+      "title": "تعرف على أسعار الدولار مقابل الجنيه قبل بدء جلسة التداول اليوم الخميس",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T06:00:00.000Z",
+      "category": "cbe",
+      "source": "اليوم السابع",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxNV29rZE9xTzlsZEV1WnJzR3R2WFdmR1hXa2RVaklaejl1SThZdlpDMDBWeWxTWUhJbnVDWVZ0U1hBQ1NQeEZSd2hOdTZzanhCSjl1bnQxUnRKZjk5Z3hjWl9UWU1mUlZYd19ibVFfcV94SE9lM2FlT0sweXBBT1RCNjV5ajN5aGNxT0NrUE82NTV2dGNvbFJhQjZmQ1Jja0RnMHp5YlpyRXRJcjQ1ZGh1Z2tOQkVnRDk1ZVpEYjIyWUQtVklwa1RpdXpXajZkME5PdEx3Wm1qaVM3a3RuQmtJWUh5endWYzRCald3Q1laU3VvcVN0ckhiWlJnN01LNU5nSmhxRE0wYlk3WHVzNHkzdEdZY0k0b01jLVFwMzRYY0VYOTJ3R3pSVjk3LWNVQ2I2aTkwNXlwY2pVaGtfUDY3QVhVVkw0VVY3UXBIZEV2VzZWNWNud2dTRGtDRGdvRmtVLUlsdDZiTUF4MnBucUtSbHQzUzBmcFMzcWkzbVpCOVJxY01idXNzNVI0bDhPT0pNTDh2OE5pTEF2WHpKR00tOXotcGRaRUNlaWRVYUxaazdySGwyeVk5Y0prNFlad2hKS3MtTnY3TmdHY2RNbEt6OGlLLXo3U0N0ejB0OE81c9IB2gNBVV95cUxNN0RsbTI5R0NybFEtOEV0Umg4aHdMQWUycFNPdmNZY2dVOXFBYU5laVd6TUFjTWJEUDdsUFVrRjBsRy1NUlE0S3FXN2cteldmR3U5cmYzSXg1VFdnemtNSlI0aHU4WkxBMi1kaGlrME82SXlVWjNQX3BRYkxJZXFHM3VHdF9yMm9JM0pCcDUxaUhoOVJDclo2c1lRbXBFdzRoMlhFYU5VbUVwN3UxaGk2M1BCRWdwa2FZR0d4QzJtdFZPMTNjNG9ESnpVUFNsajY2VHh1TnhHMVduTC1tMHctX08zalhESDAyNXNPZHhZWEZNS2tZN05mNndOWnB6OV96WW5Sd2ZRSllCVEFfLUk2VUswOHpZVFJ5ajdVLUxoamZDdEV1U3FycV9ZWGRCdFpGVEtVNnA1UllycGdaY0hTMnEwZURYMm5ZaVE2aGNVNVVXSXBZVERHZlhfaUU5ME50cENBRFFmeV9TcjFiMFN0dk1WOEswbnVkTFpGMXVrZEw0OTlIZzJvOUhBbU1TcFJsa0ctZW5MdzJCNVpaN01FMTFlSTVkRUZ4UlMxRDRIRjV2bFpMZ0x6TkUyOUJnWl92OHA5akJ5UjhtNHpJY0NYLXR4MGFZYzVtM1E?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
     {
       "id": "live_2LPYudixINin2Y",
       "title": "سعر الدولار في مصر يسجل خسارة جديدة",
@@ -914,120 +1028,6 @@
       "probability": "خبر إخباري حيّ",
       "takeaway": "حافظ على توازن بين الجنيه والدولار في محفظتك.",
       "importance": "عاجل",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2LPYudixINin2Y",
-      "title": "سعر الدولار ينهى تعاملات اليوم على تراجع أمام الجنيه فى كافة البنوك",
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-30T14:23:00.000Z",
-      "category": "cbe",
-      "source": "اليوم السابع",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxNNnIzOV9ZOW5DLUltOWZCX3pYMkpYWjlBajJ5NXFHcnZ0NFJKVmlNMTQ2aFh2SmhCa1V5NGZVT0ZaX09ocUgzX2RyYktBY3d5eERLamNJMXdYcjlHeUJpZDVqb1VKUEhYRXFMSlEzZVlPX05NUGgyYXIwaFduN1YwMmpzcDBBTGZOa0tRTG16RE1ITVgzQUpTY3owcVZPN0lnMGxSVk1jd09RMTM4WG1kWml6NUlMRkItMzQyTFdfNVlWT0NTaEZLVzlHSThIUGV6QnNYN01iWE9VUFRpcHYxMERQS1BiYXIyelFURThKU2RPZVlMQ2dSekFiZlJOV1BjNE56WENGLWRuUmtGWDdnSWRTRV9RZXRqeUNrbGt1QkJqdzY4dl8tQ0xTOXdYMktHcVNCRTh6UGpiSHBTT05mbTRsMVowSUt3TkdzRWdHU3Ezems2NUhDNElJVHNHZXpXQU9HM1phby1jS1MxWXY5cC1feEp2R1ljaXYwQzRPQVVIWEJmR0NMeTRQOWxLMmF4Ynk5RWFIM1FINU90SzBCSjc1ajFMMHhRZGxCUXFHWVhWR3BTMkFWUk1vVm1nUjB0dnVfNmFqT01ZU092aU9zTEsxSkJIX3PSAdIDQVVfeXFMTUVQMmVuNGZwRjAweE9XS0ExVmxYQllfM2Z4bnBvQjMwZlJoLVVOOWxKb3pTdFQydzJEcmhSX0ZuZ2UxM1RGMkNtanpBbnRPNnVDaloxYVh2TUNJdDV4WlZwV05SLUVFaFFYNnR4VVF0TEhrTjZKcWhtSXg3dlBlM0NleDlMNGFjbjFMTEdYa0I0V0tkaVpYUXYwUFRadlgwemx0OGFHTm85bUFJZjlIeWg3RzEzRUxXOHpHNDZjWDVzZTRTaTNrNzRDZThrSldXbDBnWVVkZ0VNWW9JZldzZUpZczU1UGZPVzdXcVRXeXVHYkZSNGFUeHh3TUFKSjNfYy1WemlneFZuTXJucm8tRy1wbmRZWU1ncVZ0TVVjMXlVZDNVSzNWR3ZwTjF5LVZPOTQxclFKMnpROXZZaFBYUjhoSFBWeUtIUm9iUmNmU0lsNGFVYlBOSUtaWDgxYWZNX3l1aHRBYTRGS0JKV3U5SDVUUnFIMkkzVDUwa0FTYWxjOWVoUlVEdmZUVHBuZGhUa2V0eDI4Qm1JUzhESWVkcGV0RlZwekFiVnpYeVRWYlJISy1ZQ1lfcFg1LWtlV2xfeWJpNEwyWldVbTMwVERyZDlwUQ?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-30. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام إلى أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2K7YqNmK2LHYqS",
-      "title": "خبيرة أسواق مال: ضعف السيولة يسيطر على البورصة.. وأدوات الدين أبرز تحديات 2027",
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-30T13:39:35.000Z",
-      "category": "egx",
-      "source": "سي نيوز",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORm1GY2ZXSDRVcmNYeDlrNkJTWmlsTndNT3l1RWdERTFZOWEwSXcxTzQ0a1Q2OFhybU5sakRGUzVUN0JpdXF4eFYwSzFjMEtuc19hS0J6OHRqYWxQbXFJcUZyc0l6MnlJRXdfZFRUQ0ZrZktON3lLWTdtV0RRMDgyeQ?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «سي نيوز» بتاريخ 2026-12-30. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "يعكس حركة السيولة وشهية المخاطرة لدى المستثمرين في السوق المصرية.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "راجع تقييمات الأسهم والمؤشرات الفنية في صفحة البورصة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2LPYudixINin2Y",
-      "title": "سعر الدولار في مصر اليوم الأربعاء 30/12/2026.. تراجع بالختام",
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-30T13:18:23.000Z",
-      "category": "cbe",
-      "source": "جريدة البورصة",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBZRlpER00yTXNubzNjZDVWWmxRTEFNbjNLZ0R4R2JTYnVtUlB0NTgwQW4xano0YlpfNVpMMDJ4WjdkQzFiTGY3TEVKWHIxT1hkVzAwc0Fn?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «جريدة البورصة» بتاريخ 2026-12-30. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام إلى أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2KrYsdin2KzYuS",
-      "title": "تراجع سعر الدولار مقابل الجنيه خلال منتصف تعاملات اليوم الأربعاء",
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-30T09:58:00.000Z",
-      "category": "cbe",
-      "source": "اليوم السابع",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwRBVV95cUxPYl93STlLYkFOLTRaUjYtdmJrcFJYb1VxaVpNbDludVcwSTVVV095Wk1fY2ktcVRFdENPYWtPdmNncUU3ZWVsbjY3TU9wLUVNYWlCMUV2dDFXOWlQdXlSamhlQUV5YXI3elZ5RGliS1NqUVpaYTZ4bGdvcXVlcGJqRFNmR2xCdGVtc1FLU2NaNGdGSGJkUzZMY2pYd1pZbXV6dWhTZ19VRDZVdXJiRk50N1F2Qnp2VllHTU1KdWhIbXRzRXN1dk5pNDJSYWNzN0dfb0RJenBWZG93emh0WmR6cEt0WnBJbVozYWNtU3JSYUZ3eW1TUmRwMjVTZTdVNnNBYk9ZTldCcngwTC1GYUFCbEVuc2hnOWxVTXd3YVhJQndsUGlCWVhJM3lIdFpWQUl6M1hzMkg5V3diSXRNanRuYmp2TlJGdUstUmR4czZXaTRmTFBWZjczQWVuRDc0djlyemR0czVVRl9xdkxrSlk3SU0wYV9ZcTZBRjIzQVFZTkpTM0tQUjduSGdmTElXM25TTUNKMGxrYTFYaHBFRnNZTW9IYmNsa2dqbzNXVmUxWGJ4Y05NNUxLV1JNdnZFNDBHcDhEQjNuS3d0M2x0Ni1md0doSi1MVnQ4elBncXROMXR3aGNjVVlRSmlYcDVxdG4ydWpTdS1lQlVidHExNzg5YTd0cXZSTjRydEJXdjQyamJ5OHdFOW1ObHUyemt5SE3SAZoEQVVfeXFMUG4xZHExSUxlekJuU3c2QkQxTFRwanNqTW5ndVZjb29HcXBKNTR3Y0paSVVqNXZ1dDZEbHZvMUZKU25LbC1lZWRYLWVzMUtFYlNJRWdwVGVCcGQ1cG15N25NMWV6ZC1QTFg4eTBrNXJNZC1qY3pmWlRDNmhoZ1FUNDR1akwtZGJUblVvSzRGRTF6QmlsT2YwY3B1ajF2RWIwbmNQN2VQY3lmQ0RMUmFHaWhGc3N0WGpSc2hPUFpCX1ZTVTdNRVgwX3NobHdpemp2UXEtTFRHc2RMVk02eDJyaWNpOFU2YU9ObUhVMV9EZjMyYlVacTJoYW1Cd0g1dEJUSGFrY21VLUd0SGEwR3dSQTN5ZHN2NG5xMlZmNnVxbzJ1Vk55NElSc19iTEw2RFkzY3FiVlFfenR3bEN1NGN0d3owakg0Zzc2N2FFelYxVksxclhxMlpKMW9fSXB1TndjMUZkajlQZkxIZjlzOXlZYjBMM2o4bUFxVFY4b3d1MGJSNW56UGh4aDQ4bFBhRWduX2I2SmlWWi1ZejFCbjNrZ0lBUzQ3cDdVSWNDRzVCZnFPRnRNVXpDT1pTZUlFOVBxak56VGhxczdXcVlqczBLUWYtRW9ZYk5mZktzU013ZEtYS2hfejM1QkFzbk5kdmswdElGRmpvRTZ6VTlGRW50cGhOOVNTQ19paGM5cC1wV1hoM2t5U0VBZnVWUQ?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-30. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام إلى أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2KfYs9iq2YLYsd",
-      "title": "استقرار سعر الدولار مقابل الجنيه فى بداية تعاملات اليوم الأربعاء",
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-30T08:13:00.000Z",
-      "category": "cbe",
-      "source": "اليوم السابع",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMinwRBVV95cUxPY1VSS2tWVzN3aFNkTVV3TGtVTUM5Z2xRVlBmV2NEcjNVZGl2YTR2Umw3VENsRnRfclg3ZlZaMWdXMHljZHctemhreW1HLXAtSllqQm93T0JwMzZXZEVNRFIwUkt1R1Z3S0dlenV3eTVISTVFMEZiNnZSazNwRnZFWDl0dUpaV1JJUFl4TkJNTVFjRTZlVVdSRVlwM3Q1YWR0N1lXSnZLd2dYZzVMYldDeXc0R0RXWjMwb2RIOFdDOEtadFNUUXktd3daaXJXTFBSaFdZallaWlNPeE5oaXFUNUlPUHpBS2NCcExMNFJINVcteERlcEVicXZ3WkI0anZ2MnI2VzdzM0pxTFpPTjNSUnMyRlFTdlU5VEN0VWRmLVZyR2RlQVQyUG5HcVBQN0o1Z0tiTm5xUjk4UkhhbG9OQXU2MFNudVMzb3hJYW8yT3Y2ZWViS0hTNkY1SkFjcTNkOHZCWHB3cEh0d1I2UHpxaGM0VXgzcDBHZHAydHVXbkdrQ0VZU1pSNnZMNFBGYldEcVpyYXdUb0tSNkFkcEM4Wjg2V3VrRERVQjEzVl9iUHRqNUJaMnlSSUkyVEFnMzZIYzRac1lRNGFKRXhjYWFjbEJWMXJXbjRwV1ZlWndxbk1HaW05ZnFSXzV4eE1DT1ZLaFhBLUVjZ2hjS2NEekhKMDdvUDhQMjVUeDlQX0g2d0lRdXFVREU2eVh1enU1dnPSAZoEQVVfeXFMTUhlQmwxelYtZnVtUk1qQ2toRlJKV1VCWEhOcGd4TTliem1qMzNRbXhDbkdrWUw2VmM2WFpkSkRvQU1jem9GWFB5Q19ubW1saVloREx6SDRZcW9XU0tuaTh3cHpFUURBRzNxR2JBT19SSE5HSHV0SXlkOXRCN2tpeWQzMGVpa0dWR2dVVUJvVlVTY05uSzMzSUYxZldLcmFHWlNtNnVzbDZUbjdqVk1vdzBhT0FJd2hEdWZjMDhxYTVXaDYxTGYzTE96NXUtX3hKM2xIZUxQalNZSzN2Z0hySEhCakxuTllQMTNUOF9oU2x5ZTh2ek1fMjM4YVU5a1hiZFNVaTB5WFV5UVBjQ0ROdU1Pb1N2YmdfQWhiNm9jdm1WRExrWXVrbjhXQmZCdGFiTWRlZmIzY1NsWnZaQUJLX2gwUHJkcmpQaWJVQXZtalkwYjFibTBUS3NKdzBJdFlhLUw4YjVtMnBhcHpLMmlPZ0x2cUdzMjZXNFJjT0kzTWtVVWxobWNIRzdsUy1hbVlCRHl1RjNEQUxLbzZ2SEk0c0VETGxMY0RwZnpJNExNV1kyTllydW4yaEYwRWRSUExGbldNdmlpRE1DY2VPR1lfN3Z4NHpEMGl3XzE3UGxQcGxYT0tTUFlIQlYwMzR2STJocGM1S2ZDWHVnSzJsekQ3ZklFRGhmQkNVUl8zS1FHRFRCeVRpX0hINVllZw?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-30. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام إلى أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_NTM1INmF2YTZit",
-      "title": "535 مليون دولار صافى مشتريات الأجانب والعرب بأذون الخزانة",
-      "date": "2026-12-29",
-      "publishedAt": "2026-12-29T18:43:10.000Z",
-      "category": "cbe",
-      "source": "جريدة البورصة",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5xV1Q1SERNblNRNm9fcWlmWFUzaFBfS0d3VDVsNGMwQTVXWUtybjNMdG81ZnJnWGxaa0JLUmc2Q2JGU2NJLTV0TXR4ajZrZFRsd1dZTGVB?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «جريدة البورصة» بتاريخ 2026-12-29. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام إلى أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
       "isLiveNews": true
     }
   ],
