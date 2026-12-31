@@ -1,6 +1,6 @@
 {
   "app": "My Investment Advisor",
-  "generatedAt": "2026-12-31T13:46:47.261Z",
+  "generatedAt": "2026-12-31T23:02:41.470Z",
   "fx": {
     "source": "ExchangeRate-API (مباشر)",
     "sourceUrl": "https://open.er-api.com/v6/latest/USD",
@@ -12,9 +12,9 @@
       "aedEgp": 14.55
     },
     "updatedAt": "2026-12-31T00:02:31.000Z",
-    "dailyChangePct": -1.04,
-    "weeklyChangePct": -1.08,
-    "monthlyChangePct": -2.12,
+    "dailyChangePct": -0.91,
+    "weeklyChangePct": -0.95,
+    "monthlyChangePct": -1.99,
     "history": [
       {
         "label": "09-29",
@@ -58,24 +58,24 @@
       },
       {
         "label": "12-31",
-        "value": 53.2
+        "value": 53.27
       }
     ]
   },
   "global": {
     "dxy": {
-      "value": 107.17,
-      "changePct": 0.16,
+      "value": 107.45,
+      "changePct": 0.42,
       "date": "2026-12-31"
     },
     "gold": {
-      "value": 3564,
-      "changePct": 0.86,
+      "value": 3588.9,
+      "changePct": 1.56,
       "date": "2026-12-31"
     },
     "brent": {
-      "value": 89.03,
-      "changePct": 2.3,
+      "value": 90.26,
+      "changePct": 3.71,
       "date": "2026-12-31"
     }
   },
@@ -879,15 +879,53 @@
   ],
   "news": [
     {
-      "id": "live_2KrYsdin2KzYuS",
-      "title": "تراجع سعر اليورو اليوم الخميس 31 ديسمبر في البنوك",
+      "id": "live_2KrYr9mB2YLYp9",
+      "title": "تدفقات الأموال الساخنة في مصر تسجل 18.3 مليار دولار خلال 2026",
       "date": "2026-12-31",
-      "publishedAt": "2026-12-31T09:57:00.000Z",
+      "publishedAt": "2026-12-31T20:27:00.000Z",
       "category": "cbe",
-      "source": "بوابة الأهرام",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBhZ2FfRnBPMTRhMUZxZVR0QkU1dG5QT3dkc0ZDMGN6eXMyejY2bUJKcGlDcXR3ZnQ2aVJJaHZVVkJvTDlMU3JVdmswa04zV0RoalBMVXRR?oc=5",
+      "source": "العربية",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1wNBVV95cUxOMzFERUZOTndPVllIX3l1N0l3SGVIdlZfNHBxSVBYRFdxX0RfWHdkcnh1VlVtdGtvT3huSkFzUGFmemFCcFpzbW5rajdRZzlQY3U4RDNIRmtReXZBc2oyYmxBUTFYRS1ldUVsYnRVR0c3aW9zYUgxRmtLX2ozekxrN2NIMDdrZGEzbUdvYlRuMTk1ZmJIbGpNTlRycXFkY01ZQzlWRG51TFR5U0hVODFhNjJQcDlGUFBmenNOekV3V3VIZHhPSllENVF6RXJxdFM0WU81QjZKLXFOdG15N1B3YmxuRjQ0dUUyV0d6ZjFhQjU5X0Zwb3NjdkNOQmgwUHVhMXJteDNHN3hlUTI5WTk4YTRlRGdtdTJhMjFybDlBNXVldkhlQ0VVNFlTWG9TcFdadVUtS3h3aVZXQzBCTnlHb2xJcnBpVllpazh4M2tUdmlRamN3dEhLZ2x4MnpIQW01OW44ZllTN3NqZEJZNldmaUUxMmtiWXZuZGZRYW4zM0k3ZlZ2a2g0RDB1dkdIRWNndHo1VGdlUkc3SmM4dXFsbjllNU80cmtRT1M3WWNJeFkwQkczM25Ccm9rSzFFOEdCd0JDWWhvblVXTXdWbWxKSlc0emloSW_SAdwDQVVfeXFMTkZUTlhCYmk1SHgwM01abVFRdmFWcjhXNEFydkt4cUtrbFQ5UDlPWEdxSi1WY1lUbFVwUmt0Q2l5ejVWTlI3Vk0yY1BlM1AtZ1ZuSDF5TXFwdkpvMzI5MWx0UmU3eHhtZVYyU1J5Z0MxSFF6SkJ5bDREckhPbVE4Mlk4NC1FdFY4cDQ4cmE2TTExYmJyekxTdW1lSU5nTURJVGo5aWZKRWxqUlFwYWR5bWpjQ0Rfa1hqVkQwMVRUSVowSlN4clVOLU1EV0F2TWlZYjRoZnRaaG9HYWROdDlEX05XMFNRTXZhOE90MEZ2dXRaSlFELUM4RFpRaGw4LThBV2hJelY5YjlLblNpMXpnb1pvU3Y1LVJmOHJhT1ZrblF0dUJMOEZBcUxYUkFFRUNxUGV6dl9XT2hQbEk1clc1cjZmeW94Y193cWh3X040eG5VNnBaMTRCbzZ5VW8tbjR6MTRrNFNjODlMNm9uN1VVR2lXQzlTRHBsLWVKZ1QxMnZKNzlXTzBJcnBUNGVpRUtVYWJBSzhGQlFOMmtrZVh1S1NUOVNCQWphcllKeXdmWnlFVVZwYUtmQjZUZEI0NUxQRmdidm1uMFJuRkR0SVBBWGt4bGtraUpvbUFSNjE?oc=5",
       "dataType": "market",
-      "whatHappened": "خبر منشور عبر «بوابة الأهرام» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whatHappened": "خبر منشور عبر «العربية» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2LPYudixINin2Y",
+      "title": "سعر الدولار في آخر يوم بـ 2026.. وصل كام الأخضر بالبنوك اليوم؟",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T17:44:00.000Z",
+      "category": "cbe",
+      "source": "المصري اليوم",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TOWp6M09KYlRjVzdCVEFVUzlLdXdrQ3NUblZBbjBVSXdxYjV3UnRIOTI1ci1xV3FjdDVvOGt1WkpMS0R0aFU3Ri1ZeWVvVm80RFh6Q3RTUzJ0WFZJUjlr?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «المصري اليوم» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
+      "id": "live_2YHYp9im2LYg2L",
+      "title": "فائض صافي الأصول الأجنبية لبنوك مصر ينخفض للشهر الثالث توالياً",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-31T16:10:47.000Z",
+      "category": "cbe",
+      "source": "الشرق بلومبرغ",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMizgNBVV95cUxNQzlHRlRNMmlZNzhVMmxra012SHh6MEFjUGNRdkdzdENpcVNHVDdjcjV2d25MLVpfZ1VlTld5SDdveEpWTVRKS2dxak5MeFdOOVdkbExWa0h5STdyRDcxbFVoOGM3QS0tdV91LWJKRm05X2laVHpIN2QyTnR0UW92cFNOWmozZjktWFMtOWszYkdSc016T3lab2hYLUlmcVIzT1MxMG5jTXNPZTREbnV2YzRydkVGNE5SVW1fR1VRT2pHeDJkdnhBSlRJN1dabnlXdXBRX2NWWmZYdlJ6eUFrVWpqc193cm1vNTRXLU9fTUtEWWJKQ200MWd2bmdjenpiNG0xVWtCZWZ6QjhEY1ZFdUJNMEY0dElyNGhUMFhmcjdBbURYcGZIOTR3Z0g2UnUza3FXLVRRSzVidHFzZjZUQWhSNkZQc3ZodFFkX1F3ckFHYWdzeUdGbjUxQzEzTUhzRHdQX2VPb0NYRWJFQmZCQ25lV0VFWXdSMXNScDdIdTluU0otaURuQXpyRk9MeUFkMzNfUHU3bTlBQW4yUXFYaVFISTNXT3Q3clliVVBLTTkxN0VYaWkwMVVuZEliSERuRm9FT3BVV2RtRm9EeGc?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «الشرق بلومبرغ» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
       "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
       "egpImpact": "محايد",
       "impactStrength": "متوسط",
@@ -901,7 +939,7 @@
       "id": "live_2LPYudixINin2Y",
       "title": "سعر الدولار اليوم في مصر الخميس 31 ديسمبر 2026.. تراجع أمام الجنيه",
       "date": "2026-12-31",
-      "publishedAt": "2026-12-31T09:12:19.000Z",
+      "publishedAt": "2026-12-31T15:26:41.000Z",
       "category": "cbe",
       "source": "صحيفة الخليج",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimAVBVV95cUxQTGNUOHpibUpoM3BsajFEb3gzY2tpUXRqcUhVSHBSNmdSNTV0Slk0X0RtRXZrbE1QTHJ6ZmdMY09fX3dDYkF6VE9sd2hYc3N0OTNwQmRfYmFXR2twcW1DTVNHRHVNZ2MxT1l5bDNpT2luUkhyWjZiMzZINms5OEFXMF84eWFaSFotSWVQN0Z6b0l3OEt6d3NuUE1JYnZEMEtiRkpOS1J3MWYwVHJrU0tGNG5qOHRobVpETWlDcTc3M1ltZXVtSGp3RjlBMGpQZVVXbkk4eHVSSENwN2xNa0UwdWFWdUNUOWxLUHJFTGNwbGc1NEp5LVdqZmRIdzlSQ09LVkg1WFJaQUFTb0FlM2R0OU5GN2hFWTI4REJUOTJEa1hzN3VVVVJ0ekRTeVl6NWptdDByVWd3YXFJRzdfeTR1R2xZOGFwbEYyQ2FfTUpUd19ZSEVRcWtjTWVPWUJJNndHdzJmcVFrSE5oamdicWxVdmlrWm5mRjFUSHVJVmR5d1YzYnNfZWZPSjJMS2hmbWFaODdicFVNZW00UWd3RDJLcnZsMmdISV90S3dOdk05NkxaaWV3bnhJZnNOaGVSVlVRSzBCT1MzbklhU3YtVThySEZYQVlnSVV0bTA4V2REUWZFaFF4bm9HeVVsWS12NHlNeEhieGltZWhES1lhaWZJaHQ4TnFVTEVTU1pBTzE1dzF1RGpmVW1oWDNObmIwYU9tdXVmanF4TWdVczBUSlRzWDNCaFVqdlpCMWxTMlZhdGZpcE9MaG1Ib0JXc1JVaVZNLUxzeWVPMkIzMlZfUms1Y1oxMkdxOUxXU3hpNHVCV2tTdEtzai04UDRpYVRNemw4OFI3cHJuWEtVa2NDMjM3TEt6Q0cxYTg1?oc=5",
@@ -917,8 +955,8 @@
       "isLiveNews": true
     },
     {
-      "id": "live_2LPYudixINin2Y",
-      "title": "سعر الدولار في مصر يعود للارتفاع رغم التدفقات القياسية للأموال الساخنة",
+      "id": "live_2KrYsdin2KzYuS",
+      "title": "تراجع سعر الدولار في مصر.. الجنيه يستفيد من التدفقات القياسية للأموال الساخنة",
       "date": "2026-12-31",
       "publishedAt": "2026-12-31T09:07:00.000Z",
       "category": "cbe",
@@ -956,52 +994,14 @@
     },
     {
       "id": "live_2LPYudixINin2Y",
-      "title": "سعر الدولار في مصر اليوم الخميس 31/12/2026",
+      "title": "سعر الدولار اليوم الخميس 31 ديسمبر في البنوك",
       "date": "2026-12-31",
-      "publishedAt": "2026-12-31T06:55:51.000Z",
+      "publishedAt": "2026-12-31T07:43:00.000Z",
       "category": "cbe",
-      "source": "جريدة البورصة",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBPNDNFaVYzRUphOXV3c0Zld0dZVjhjVmc4VnpUYkdoNlB5a2Z5bTl4dzBDS3lEd3VVSmR0ai04U3dEenVEd05VbklmS0ZRMFZycVhwNFZR?oc=5",
+      "source": "بوابة الأهرام",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1weHN0Ymh6NGJEMHJYeVp1NFFuSk9XbzFDLWVTeXhvUVBxQTZza25JcTRVMFM3ckVTLXlnYTJQcnBBMDlUcHZrUFYzM1d2NGJCNEowOGdR?oc=5",
       "dataType": "market",
-      "whatHappened": "خبر منشور عبر «جريدة البورصة» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام إلى أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2KrYudix2YEg2L",
-      "title": "تعرف على أسعار الدولار مقابل الجنيه قبل بدء جلسة التداول اليوم الخميس",
-      "date": "2026-12-31",
-      "publishedAt": "2026-12-31T06:00:00.000Z",
-      "category": "cbe",
-      "source": "اليوم السابع",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxNV29rZE9xTzlsZEV1WnJzR3R2WFdmR1hXa2RVaklaejl1SThZdlpDMDBWeWxTWUhJbnVDWVZ0U1hBQ1NQeEZSd2hOdTZzanhCSjl1bnQxUnRKZjk5Z3hjWl9UWU1mUlZYd19ibVFfcV94SE9lM2FlT0sweXBBT1RCNjV5ajN5aGNxT0NrUE82NTV2dGNvbFJhQjZmQ1Jja0RnMHp5YlpyRXRJcjQ1ZGh1Z2tOQkVnRDk1ZVpEYjIyWUQtVklwa1RpdXpXajZkME5PdEx3Wm1qaVM3a3RuQmtJWUh5endWYzRCald3Q1laU3VvcVN0ckhiWlJnN01LNU5nSmhxRE0wYlk3WHVzNHkzdEdZY0k0b01jLVFwMzRYY0VYOTJ3R3pSVjk3LWNVQ2I2aTkwNXlwY2pVaGtfUDY3QVhVVkw0VVY3UXBIZEV2VzZWNWNud2dTRGtDRGdvRmtVLUlsdDZiTUF4MnBucUtSbHQzUzBmcFMzcWkzbVpCOVJxY01idXNzNVI0bDhPT0pNTDh2OE5pTEF2WHpKR00tOXotcGRaRUNlaWRVYUxaazdySGwyeVk5Y0prNFlad2hKS3MtTnY3TmdHY2RNbEt6OGlLLXo3U0N0ejB0OE81c9IB2gNBVV95cUxNN0RsbTI5R0NybFEtOEV0Umg4aHdMQWUycFNPdmNZY2dVOXFBYU5laVd6TUFjTWJEUDdsUFVrRjBsRy1NUlE0S3FXN2cteldmR3U5cmYzSXg1VFdnemtNSlI0aHU4WkxBMi1kaGlrME82SXlVWjNQX3BRYkxJZXFHM3VHdF9yMm9JM0pCcDUxaUhoOVJDclo2c1lRbXBFdzRoMlhFYU5VbUVwN3UxaGk2M1BCRWdwa2FZR0d4QzJtdFZPMTNjNG9ESnpVUFNsajY2VHh1TnhHMVduTC1tMHctX08zalhESDAyNXNPZHhZWEZNS2tZN05mNndOWnB6OV96WW5Sd2ZRSllCVEFfLUk2VUswOHpZVFJ5ajdVLUxoamZDdEV1U3FycV9ZWGRCdFpGVEtVNnA1UllycGdaY0hTMnEwZURYMm5ZaVE2aGNVNVVXSXBZVERHZlhfaUU5ME50cENBRFFmeV9TcjFiMFN0dk1WOEswbnVkTFpGMXVrZEw0OTlIZzJvOUhBbU1TcFJsa0ctZW5MdzJCNVpaN01FMTFlSTVkRUZ4UlMxRDRIRjV2bFpMZ0x6TkUyOUJnWl92OHA5akJ5UjhtNHpJY0NYLXR4MGFZYzVtM1E?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «اليوم السابع» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام إلى أسابيع",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2LPYudixINin2Y",
-      "title": "سعر الدولار في مصر يسجل خسارة جديدة",
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-30T16:45:00.000Z",
-      "category": "cbe",
-      "source": "العربية",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxQT1prOEVhMzdiY3RRZks2azI3cG9uU0VpQ0ozd3ZnaFZWekxfMExiTm9FcVFpR0NhVEJ3Tno2Qm1TcnZxWDZFckpBeVVxUVhEMlgzUFhqNldUSHYyN21kN1h3Q0N3T09fbVdQSXJCVnRBM2dmUnduc1duYUhZZkZqTFBGLVZnM013TFo3V0xOTFpSZmdzSlJHeUI2QUk4NDNETzdsUTJOZlFFcHpNb3FmTTlRRlhTaWxxYWMwZGdSU2FTYnZyZ2dTdjFsN1ZHM3BIU3Jsb2FWUkdJRjE2REROVlp4Uzc1dWZVZlBCTmhIeU9uY1ducHZoc1puWWtsZWdhR0N1bURnTGQyTVVGb050N015bzFnOTM0N0pOODJfbHZlYXRWR3lFZGhrVEhvNnJHWWQwUzlJTlp0Qlk3dVVvaXFsU0ZWNVlRZmJqRTVHbXJhLTZMVFUySdIB3gJBVV95cUxOdWNBWXpYblZSRFgxeWJ5UG9jeUhVclFzTWwzLUZOR1ZWM2xjZElRNlk2ZUU3TmdvcmVkX08xeTNCYVQzeU5XckFNV2lVYmJhQVlHbDM1VGcwbGcyV2xySFB2YjhBUjRvUGFJU2sxMHY3MHNTSmZxRXlFV2dhalJEVVp0bkhJZ1R3WG8xNVhYakVaQnowUVlWeW5BMFdmMlFIRUx4WkpuT3ljb2I0bUIzUkFKajh6U25Qa1d4dW9uQ3ZCRnNzWlNkUktCOGxVbU5NLVlSM1kzTkRpZE9XczZ1VXBBYkI0MXllbktCUlZBc0N5OUdLSy0wTjJyc2JkRjRuM3BJc2pUN1NnOTU1SEdJcm1jR01VWmZMNWQ1RjhDcDJsWDNBYmJCVk83d2V5YkpLVmNDRUxtdnIwTEpGZGp4QXFXUEE1d3FHbDBOSGE3NHRHLWdQMXk5SUgtQkQtZw?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «العربية» بتاريخ 2026-12-30. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whatHappened": "خبر منشور عبر «بوابة الأهرام» بتاريخ 2026-12-31. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
       "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
       "egpImpact": "محايد",
       "impactStrength": "متوسط",
