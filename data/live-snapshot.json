@@ -1,60 +1,56 @@
 {
   "app": "My Investment Advisor",
-  "generatedAt": "2027-01-01T23:08:17.524Z",
+  "generatedAt": "2027-01-02T04:30:03.648Z",
   "fx": {
     "source": "ExchangeRate-API (مباشر)",
     "sourceUrl": "https://open.er-api.com/v6/latest/USD",
-    "usdEgp": 53.3624,
+    "usdEgp": 53.3399,
     "crosses": {
-      "eurEgp": 56.42,
-      "gbpEgp": 67.74,
-      "sarEgp": 14.23,
-      "aedEgp": 14.53
+      "eurEgp": 56.33,
+      "gbpEgp": 67.68,
+      "sarEgp": 14.22,
+      "aedEgp": 14.52
     },
-    "updatedAt": "2027-01-01T00:02:31.000Z",
+    "updatedAt": "2027-01-02T00:02:31.000Z",
     "dailyChangePct": -0.76,
     "weeklyChangePct": -0.8,
     "monthlyChangePct": -1.84,
     "history": [
       {
-        "label": "09-30",
-        "value": 51.91
+        "label": "10-01",
+        "value": 52.29
       },
       {
-        "label": "10-11",
-        "value": 52.39
+        "label": "10-12",
+        "value": 52.63
       },
       {
-        "label": "10-20",
-        "value": 54.47
+        "label": "10-21",
+        "value": 54.35
       },
       {
-        "label": "10-30",
-        "value": 55.97
+        "label": "11-02",
+        "value": 55.98
       },
       {
-        "label": "11-10",
-        "value": 53.85
+        "label": "11-11",
+        "value": 53.29
       },
       {
-        "label": "11-19",
-        "value": 53.72
+        "label": "11-20",
+        "value": 53.79
       },
       {
-        "label": "11-30",
-        "value": 53.35
+        "label": "12-01",
+        "value": 54.35
       },
       {
-        "label": "12-09",
-        "value": 53.87
+        "label": "12-10",
+        "value": 53.98
       },
       {
-        "label": "12-18",
-        "value": 54.13
-      },
-      {
-        "label": "12-30",
-        "value": 53.76
+        "label": "12-21",
+        "value": 52.63
       },
       {
         "label": "12-31",
@@ -879,6 +875,25 @@
   ],
   "news": [
     {
+      "id": "live_2KPZgtmEINiz2L",
+      "title": "أقل سعر الدولار في البنوك الآن",
+      "date": "2027-01-01",
+      "publishedAt": "2027-01-01T23:00:00.000Z",
+      "category": "cbe",
+      "source": "صدى البلد",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9zMG1GSWZxNDFqeEhOaVdnRUdRX0gwTU83QVRJdXNzVDI3b2ZQS0MtSFA2eUdSMk5mVl9zNlNGS0hGUF93c2ZB?oc=5",
+      "dataType": "market",
+      "whatHappened": "خبر منشور عبر «صدى البلد» بتاريخ 2027-01-01. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
+      "whyItMatters": "متابعة يومية لمستجدات الاقتصاد المصري وسوق الصرف والبنوك.",
+      "egpImpact": "محايد",
+      "impactStrength": "متوسط",
+      "timeframe": "أيام إلى أسابيع",
+      "probability": "خبر إخباري حيّ",
+      "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
+      "importance": "للمتابعة",
+      "isLiveNews": true
+    },
+    {
       "id": "live_2LPYudixINin2Y",
       "title": "سعر الدولار مقابل الجنيه في أول أيام 2027.. آخر سعر للعملة الأمريكية في البنوك",
       "date": "2027-01-01",
@@ -1008,25 +1023,6 @@
       "timeframe": "أيام إلى أسابيع",
       "probability": "خبر إخباري حيّ",
       "takeaway": "تابع التفاصيل من المصدر الرسمي وتجنب القرارات المتسرعة.",
-      "importance": "للمتابعة",
-      "isLiveNews": true
-    },
-    {
-      "id": "live_2K7YqNmK2LHYqS",
-      "title": "خبيرة أسواق مال: ضعف السيولة يسيطر على البورصة.. وأدوات الدين أبرز تحديات 2027",
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-30T13:39:35.000Z",
-      "category": "egx",
-      "source": "سي نيوز",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxORm1GY2ZXSDRVcmNYeDlrNkJTWmlsTndNT3l1RWdERTFZOWEwSXcxTzQ0a1Q2OFhybU5sakRGUzVUN0JpdXF4eFYwSzFjMEtuc19hS0J6OHRqYWxQbXFJcUZyc0l6MnlJRXdfZFRUQ0ZrZktON3lLWTdtV0RRMDgyeQ?oc=5",
-      "dataType": "market",
-      "whatHappened": "خبر منشور عبر «سي نيوز» بتاريخ 2026-12-30. يمكنك فتح المصدر الأصلي لقراءة التفاصيل الكاملة.",
-      "whyItMatters": "يعكس حركة السيولة وشهية المخاطرة لدى المستثمرين في السوق المصرية.",
-      "egpImpact": "محايد",
-      "impactStrength": "متوسط",
-      "timeframe": "أيام",
-      "probability": "خبر إخباري حيّ",
-      "takeaway": "راجع تقييمات الأسهم والمؤشرات الفنية في صفحة البورصة.",
       "importance": "للمتابعة",
       "isLiveNews": true
     }
